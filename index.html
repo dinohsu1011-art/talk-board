@@ -1855,10 +1855,21 @@ for (let line of SENTENCES.split("\n")) {
   }
 }
 
+/* The longest board word that starts at spot i of a bank sentence and ends on a word edge. */
+function wordAt(b, i) {
+  for (let L = Math.min(MAXLEN, b.s.length - i); L >= 1; L--) {
+    const w = b.s.slice(i, i + L);
+    if (KEYS[w] && b.cut[i + L]) return w;
+  }
+  return "";
+}
+
 /* What follows the tapped words in the bank. Returns one score table per context:
-   first the whole sentence from its start, then the last 5, 4, 3, 2 and 1 words. */
+   first the whole sentence from its start, then the last 5, 4, 3, 2 and 1 words.
+   If the last tapped word is the start of a longer word in the bank sentence (你 inside 你們),
+   the rest of that word is offered as "+們". Tapping it joins it onto the last word. */
 function follow(sentence) {
-  const n = sentence.length, out = [];
+  const n = sentence.length, out = [], last = sentence[n - 1];
   const tries = [{ k: n, anchored: true }];
   for (let k = Math.min(n, 5); k >= 1; k--) tries.push({ k, anchored: false });
   for (const t of tries) {
@@ -1867,12 +1878,12 @@ function follow(sentence) {
       let q = b.s.indexOf(C);
       while (q !== -1) {
         const e = q + C.length;
-        if ((t.anchored ? q === 0 : b.cut[q]) && b.cut[e])
+        if (t.anchored ? q === 0 : b.cut[q]) {
+          const a = e - last.length, whole = b.cut[a] ? wordAt(b, a) : "";
           /* Offer the longest board word that starts here, so 熱的 wins over 熱. */
-          for (let L = Math.min(MAXLEN, b.s.length - e); L >= 1; L--) {
-            const w = b.s.slice(e, e + L);
-            if (KEYS[w] && b.cut[e + L]) { sc.set(w, (sc.get(w) || 0) + b.w); break; }
-          }
+          const w = whole.length > last.length ? "+" + whole.slice(last.length) : b.cut[e] ? wordAt(b, e) : "";
+          if (w) sc.set(w, (sc.get(w) || 0) + b.w);
+        }
         if (t.anchored) break;
         q = b.s.indexOf(C, q + 1);
       }
@@ -1881,7 +1892,9 @@ function follow(sentence) {
   }
   return out;
 }
-const sortScores = m => [...m.entries()].sort((a, b) => b[1] - a[1] || RANK[a[0]] - RANK[b[0]]).map(e => e[0]);
+const label = w => w.replace(/^\+/, "");
+const rankOf = w => RANK[label(w)] ?? ORDER.length;
+const sortScores = m => [...m.entries()].sort((a, b) => b[1] - a[1] || rankOf(a[0]) - rankOf(b[0])).map(e => e[0]);
 
 /* The board in groups. Group 1: what fits the longest stretch of the sentence.
    Group 2: what fits shorter stretches and the last word alone. Then every other word. */
@@ -1897,18 +1910,20 @@ function rankedGroups(sentence) {
     else if (top === tiers.length - 1) groups = [[...sortScores(tiers[top]), ...own], START_LIST, ORDER];
     else groups = [sortScores(tiers[top]), [...tiers.slice(top + 1).flatMap(sortScores), ...own], START_LIST, ORDER];
   }
+  /* Each label shows once: a "+要" that joins onto 不 hides a plain 要 further down. */
   const seen = new Set(last ? [last] : []);
-  return groups.map(g => g.filter(w => !seen.has(w) && seen.add(w)));
+  return groups.map(g => g.filter(w => !seen.has(label(w)) && seen.add(label(w))));
 }
 
 /* ---------- Zhuyin ---------- */
 const INITIALS = "ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙ".split("");
 const MEDIALS = "ㄧㄨㄩ".split("");
 const FINALS = "ㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ".split("");
-const matches = (w, zy) => !zy || KEYS[w].some(k => k.startsWith(zy));
+const matches = (w, zy) => !zy || (KEYS[w] || []).some(k => k.startsWith(zy));
 
 /* ---------- State ---------- */
-const state = { sentence: [], page: 0, zy: "", zyOpen: false, size: 1, cleared: null };
+/* joins[i] keeps the earlier forms of word i, so 退回 turns 我的 back into 我 before removing it. */
+const state = { sentence: [], joins: [], page: 0, zy: "", zyOpen: false, size: 1, cleared: null };
 try { const s = localStorage.getItem("talkboard-size"); if (s === "0" || s === "1" || s === "2") state.size = +s; } catch (e) {}
 const SIZES = [
   { label: "字 小", w: 140, h: 84 },
@@ -1960,8 +1975,8 @@ function renderBoard() {
     b.type = "button";
     b.className = "word" + (w ? "" : " blank");
     if (w) {
-      b.textContent = w;
-      b.style.fontSize = fontFor(w, L.cellW, L.cellH) + "px";
+      b.textContent = label(w);
+      b.style.fontSize = fontFor(label(w), L.cellW, L.cellH) + "px";
       b.addEventListener("click", () => pick(w, b));
     } else {
       b.tabIndex = -1;
@@ -2021,7 +2036,9 @@ function pick(w, btn) {
   btn.classList.add("hit");
   keepAwake();
   setTimeout(() => {
-    state.sentence.push(w);
+    const i = state.sentence.length - 1;
+    if (w.startsWith("+")) { state.joins[i].push(state.sentence[i]); state.sentence[i] += label(w); }
+    else { state.sentence.push(w); state.joins.push([]); }
     state.page = 0;
     state.zy = "";
     state.zyOpen = false;
@@ -2038,15 +2055,18 @@ function resetClear() {
 
 /* ---------- Controls ---------- */
 $("backBtn").addEventListener("click", () => {
-  state.sentence.pop(); state.page = 0; resetClear(); render();
+  const j = state.joins[state.joins.length - 1];
+  if (j && j.length) state.sentence[state.sentence.length - 1] = j.pop();
+  else { state.sentence.pop(); state.joins.pop(); }
+  state.page = 0; resetClear(); render();
 });
 $("clearBtn").addEventListener("click", () => {
   if (state.cleared) {            // second tap within 8 seconds brings it back
-    state.sentence = state.cleared; resetClear(); render(); return;
+    [state.sentence, state.joins] = state.cleared; resetClear(); render(); return;
   }
   if (!state.sentence.length) return;
-  state.cleared = state.sentence.slice();
-  state.sentence = []; state.page = 0; state.zy = "";
+  state.cleared = [state.sentence, state.joins];
+  state.sentence = []; state.joins = []; state.page = 0; state.zy = "";
   $("clearBtn").textContent = "復原";
   $("clearBtn").disabled = false;
   clearTimer = setTimeout(() => { resetClear(); renderSentence(); }, 8000);
