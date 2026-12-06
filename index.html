@@ -3553,11 +3553,11 @@ const EN_RAW = `
 /* ---------- Topic tree (the start screen) ----------
    Each line is 中文|English, then optional extras. Two spaces of indent per level.
    A line with children opens a new screen; a line without children is said out loud and added to the sentence.
-   |join:我想吃 on a topic puts 我想吃 in front of whatever is picked inside it (我想吃 + 牛肉麵 = 我想吃牛肉麵).
+   |join:想吃 on a topic puts 想吃 in front of whatever is picked inside it (想吃 + 牛肉麵 = 想吃牛肉麵).
    |solo on an item (or a group) skips that join, for items that are already a whole sentence.
    |say:大哥 makes the voice say 大哥 instead of the name on the tile. */
 const TOPICS_RAW = `
-我好痛|It hurts
+好痛|It hurts
   頭痛|Headache
   胸口痛|Chest pain
   肚子痛|Stomachache
@@ -3573,10 +3573,10 @@ const TOPICS_RAW = `
   一直痛|Constant pain
   一陣一陣痛|Comes and goes
   刺痛|Sharp pain
-  我要止痛藥|I need a painkiller
+  要止痛藥|Need a painkiller
   比較不痛了|Hurts less now
   不痛了|No more pain
-我不舒服|I feel unwell
+不舒服|Feeling unwell
   好冷|Cold
   好熱|Hot
   好癢|Itchy
@@ -3599,7 +3599,7 @@ const TOPICS_RAW = `
   點滴怪怪的|IV feels wrong
   手綁著不舒服|Restraints hurt
   幫我解開|Untie me
-我想喝|I want to drink|join:我想喝
+想喝|Want to drink|join:想喝
   溫水|Warm water
   冰水|Cold water
   熱水|Hot water
@@ -3614,14 +3614,14 @@ const TOPICS_RAW = `
   養樂多|Yakult
   烏龍茶|Oolong tea
   安素|Ensure
-  我口渴|I'm thirsty|solo
+  口渴|Thirsty|solo
   喝一小口|Just a sip|solo
   用吸管|With a straw|solo
   喝不下|Can't drink|solo
-我想吃|I want to eat|join:我想吃
+想吃|Want to eat|join:想吃
   吃飯的事|About eating|solo
-    我餓了|I'm hungry
-    我不餓|Not hungry
+    餓了|Hungry
+    不餓|Not hungry
     吃不下|Can't eat
     吃飽了|I'm full
     想吃軟的|Want soft food
@@ -3729,13 +3729,13 @@ const TOPICS_RAW = `
     冰淇淋|Ice cream
     果凍|Jelly
     巧克力|Chocolate
-我要上廁所|I need the toilet|join:我要
+想上廁所|Need the toilet|join:想
   上廁所|Go to the toilet
   尿尿|Pee
   大便|Poop
   換尿布|Change diaper
-  便盆|Bedpan
-  尿壺|Urinal
+  用便盆|Use the bedpan
+  用尿壺|Use the urinal
   尿袋滿了|Urine bag full|solo
   尿布濕了|Diaper is wet|solo
   尿不出來|Can't pee|solo
@@ -3743,7 +3743,7 @@ const TOPICS_RAW = `
   拉肚子|Diarrhea|solo
   幫我擦屁股|Wipe me|solo
   放屁|Gas|solo
-幫我動一下|Help me move|join:幫我
+想動一下|Want to move|join:想
   坐起來|Sit up
   躺下|Lie down
   翻身|Turn over
@@ -3757,11 +3757,11 @@ const TOPICS_RAW = `
   按摩|Massage
   抓癢|Scratch
   扶我起來|Help me up|solo
-  我想坐輪椅|Wheelchair|solo
-  我想走一走|Walk a little|solo
-  我想出去走走|Go outside|solo
+  想坐輪椅|Wheelchair|solo
+  想走一走|Walk a little|solo
+  想出去走走|Go outside|solo
   不要動我|Don't move me|solo
-我想見|I want to see|join:我想見
+想見|Want to see|join:想見
   叫護士|Call the nurse|solo
   叫醫生|Call the doctor|solo
   奶奶|Nainai
@@ -3780,7 +3780,7 @@ const TOPICS_RAW = `
   大姑丈|
   清木叔叔|Uncle Ching-Mu
   牧師|Pastor
-幫我拿|Bring me|join:幫我拿
+想要|Want something|join:想要
   眼鏡|Glasses
   手機|Phone
   棉被|Blanket
@@ -3815,10 +3815,10 @@ const TOPICS_RAW = `
   可以|Can do
   不可以|Can't
   不用了|No need
-  我想想|Let me think
+  想一想|Let me think
   沒事|I'm fine
   對不起|Sorry
-我覺得|I feel|join:我覺得
+覺得|Feeling|join:覺得
   害怕|Scared
   無聊|Bored
   寂寞|Lonely
@@ -3835,8 +3835,8 @@ const TOPICS_RAW = `
   想哭|Like crying
   很幸福|Blessed
 跟家人說|To my family
-  我想你|I miss you
-  我想念大家|I miss everyone
+  想你|Miss you
+  想念大家|Miss everyone
   誰會來|Who is coming?
   什麼時候來|When will you come?
   吃飽了嗎|Have you eaten?
@@ -3852,7 +3852,7 @@ const TOPICS_RAW = `
   奶奶好嗎|Is Grandma OK?
   早點回去|Go back early
   辛苦了|Thanks for your work
-我想打電話|I want to call|join:我想打電話給
+想打電話|Want to call|join:想打電話給
   奶奶|Nainai
   舒翔|Dage|say:大哥
   舒博|Er-ge|say:二哥
@@ -3869,21 +3869,21 @@ const TOPICS_RAW = `
   大姑丈|
   清木叔叔|Uncle Ching-Mu
   牧師|Pastor
-  我想視訊|Video call|solo
-我想睡覺|I want to sleep
+  想視訊|Video call|solo
+想睡|Sleepy
   睡不著|Can't sleep
   太吵了|Too noisy
   幫我關燈|Lights off
   幫我開燈|Lights on
   太亮了|Too bright
   幫我拉窗簾|Close the curtains
-  我要安眠藥|Sleeping pill
+  要安眠藥|Sleeping pill
   做惡夢|Bad dream
-  我要耳塞|Earplugs
-  我要眼罩|Eye mask
+  要耳塞|Earplugs
+  要眼罩|Eye mask
   等一下叫醒我|Wake me later
   不要吵我|Don't disturb me
-幫我洗|Help me wash up|join:幫我
+想洗一洗|Want to wash up|join:想
   擦臉|Wipe my face
   刷牙|Brush my teeth
   漱口|Rinse my mouth
@@ -3898,7 +3898,7 @@ const TOPICS_RAW = `
   擦乳液|Put on lotion
   擦護唇膏|Lip balm
   換床單|Change the sheets
-我想問|I want to ask
+想問|Want to ask
   什麼時候出院|When can I go home?
   現在幾點|What time is it?
   今天幾號|What's the date?
@@ -3912,19 +3912,19 @@ const TOPICS_RAW = `
   這是什麼藥|What is this medicine?
   為什麼要打針|Why the injection?
   等一下要做什麼|What happens next?
-  我可以回家嗎|Can I go home?
-我想禱告|I want to pray
+  可以回家嗎|Can I go home?
+想禱告|Want to pray
   幫我禱告|Pray for me
   一起禱告|Pray together
   感謝主|Thank the Lord
   阿們|Amen
-  我想去教會|I want to go to church
-  我想見牧師|I want to see the pastor
+  想去教會|I want to go to church
+  想見牧師|I want to see the pastor
   唱詩歌|Sing hymns
   讀聖經給我聽|Read me the Bible
   主保佑|God bless
   平安|Peace
-我想看|I want to watch|join:我想看
+想看|Want to watch|join:想看
   電視|TV
   新聞|News
   報紙|Newspaper
@@ -3937,10 +3937,10 @@ const TOPICS_RAW = `
   轉台|Change channel|solo
   大聲一點|Louder|solo
   小聲一點|Quieter|solo
-  我想聊天|Chat|solo
-  我想下棋|Play chess|solo
-  我想曬太陽|Sit in the sun|solo
-我想聽|I want to listen|join:我想聽
+  想聊天|Chat|solo
+  想下棋|Play chess|solo
+  想曬太陽|Sit in the sun|solo
+想聽|Want to listen|join:想聽
   音樂|Music
   收音機|Radio
   詩歌|Hymns
