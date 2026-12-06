@@ -128,7 +128,7 @@ button small { display: block; font-family: var(--ui); font-size: 12px; font-wei
   position: absolute; top: 6px; right: 9px; max-width: calc(100% - 18px);
   font-family: var(--ui); font-weight: 600; font-size: var(--en-size, 13px); line-height: 1.15;
   color: var(--muted); text-align: right; white-space: normal;
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
 }
 .word.has-en { padding-top: calc(var(--en-size, 13px) * 1.3); }
 .word.more { background: var(--tint); border-color: var(--tint-line); }
@@ -223,6 +223,7 @@ button small { display: block; font-family: var(--ui); font-size: 12px; font-wei
   <nav class="bar">
     <button type="button" class="ctl" id="homeBtn">主頁<small>Home</small></button>
     <button type="button" class="ctl" id="upBtn">返回<small>Back</small></button>
+    <button type="button" class="ctl" id="spellBtn">自己說<small>Spell</small></button>
     <button type="button" class="ctl" id="zyBtn" aria-pressed="false">ㄅㄆㄇ<small>Sounds</small></button>
     <button type="button" class="ctl" id="sizeBtn" aria-label="字的大小">字 中<small>Size</small></button>
     <div id="pageLabel"></div>
@@ -238,7 +239,7 @@ button small { display: block; font-family: var(--ui); font-size: 12px; font-wei
    A word can have more than one reading, split by commas. */
 const RAW = {
   pron:   "我:ㄨㄛ 你:ㄋㄧ 他:ㄊㄚ 她:ㄊㄚ 我們:ㄨㄛ 你們:ㄋㄧ 大家:ㄉㄚ",
-  people: "奶奶:ㄋㄞ 舒翔:ㄕㄨ 舒博:ㄕㄨ 淑敏:ㄕㄨ 淑婷:ㄕㄨ 瑞芳:ㄖㄨㄟ 喬琪:ㄑㄧㄠ Dino:ㄉㄞ,ㄉㄧ 淑媛:ㄕㄨ 許喬傑:ㄒㄩ 曾英勳:ㄗㄥ,ㄘㄥ 大姑丈:ㄉㄚ 英哲:ㄧㄥ 嫚珊:ㄇㄢ 雅棻:ㄧㄚ " +
+  people: "奶奶:ㄋㄞ 舒翔:ㄕㄨ 舒博:ㄕㄨ 淑敏:ㄕㄨ 淑婷:ㄕㄨ 瑞芳:ㄖㄨㄟ 喬琪:ㄑㄧㄠ Dino:ㄉㄞ,ㄉㄧ 淑媛:ㄕㄨ 許喬傑:ㄒㄩ 曾英勳:ㄗㄥ,ㄘㄥ 大姑丈:ㄉㄚ 英哲:ㄧㄥ 嫚珊:ㄇㄢ 雅棻:ㄧㄚ 清木叔叔:ㄑㄧㄥ " +
           "醫生:ㄧ 護理師:ㄏㄨ 看護:ㄎㄢ 家人:ㄐㄧㄚ 朋友:ㄆㄥ",
   want:   "想要:ㄒㄧㄤ 要:ㄧㄠ 需要:ㄒㄩ 想:ㄒㄧㄤ 可以:ㄎㄜ 會:ㄏㄨㄟ 能:ㄋㄥ 喜歡:ㄒㄧ",
   neg:    "不要:ㄅㄨ 不:ㄅㄨ 沒有:ㄇㄟ 不用:ㄅㄨ 不行:ㄅㄨ",
@@ -276,7 +277,7 @@ const START = "我 你 要 不要 痛 好 不是 是 謝謝 幫我 水 上廁所
   "什麼 哪裡 現在 等一下 沒有 可以 回家 口渴 累 睡覺 對不起 我們";
 
 /* Word groups reused inside the lists below. */
-const NAMES = "奶奶 舒翔 舒博 淑敏 淑婷 瑞芳 喬琪 Dino 淑媛 許喬傑 英哲 嫚珊 雅棻 曾英勳 大姑丈";
+const NAMES = "奶奶 舒翔 舒博 淑敏 淑婷 瑞芳 喬琪 Dino 淑媛 許喬傑 英哲 嫚珊 雅棻 曾英勳 大姑丈 清木叔叔";
 const WANTS = "喝 吃 上廁所 尿尿 大便 睡覺 休息 翻身 坐起來 躺下 回家 出去 看 見 叫 洗澡 擦臉 刷牙 漱口 換尿布 抽痰 按摩 抓癢 聽 拿 打電話 水 咖啡 藥 止痛藥";
 const FEELS = "痛 冷 熱 累 餓 口渴 不舒服 舒服 好 想睡 喘 癢 擔心 怕 開心 無聊 難過 悶 吵";
 
@@ -459,7 +460,7 @@ const NEXT_OWN = `
 我的>眼鏡 手機 假牙 衣服 錢包 拖鞋 手錶 照片 東西 家人 頭 手 腳 背 肚子
 你的>手機 東西 衣服 錢包 照片 家人 小孩
 他們>來 在 呢 回家 好 嗎 說 去 什麼時候 哪裡 一起
-舒翔|舒博|淑敏|淑婷|瑞芳|喬琪|Dino|淑媛|許喬傑|英哲|嫚珊|雅棻|曾英勳|大姑丈>來 呢 在 好 嗎 回家 謝謝 辛苦了 幫我 什麼時候 哪裡 去 吃 你 我 愛 不要 等一下 叫 說 陪
+舒翔|舒博|淑敏|淑婷|瑞芳|喬琪|Dino|淑媛|許喬傑|英哲|嫚珊|雅棻|曾英勳|大姑丈|清木叔叔>來 呢 在 好 嗎 回家 謝謝 辛苦了 幫我 什麼時候 哪裡 去 吃 你 我 愛 不要 等一下 叫 說 陪
 奶奶>愛 想 陪 一起 說 叫 打電話
 爸爸|媽媽|兒子|女兒|孫子|孫女|太太|老婆|哥哥|姊姊|弟弟|妹妹|媳婦|女婿>來 呢 在 好 嗎 回家 謝謝 辛苦了 什麼時候 哪裡 想 愛 叫 陪 說 你 我 打電話
 親戚|鄰居|朋友|小孩|家人>來 呢 好 嗎 謝謝 什麼時候 看 探病 打電話 想 在 一起
@@ -3510,7 +3511,7 @@ const matches = (w, zy) => !zy || (KEYS[w] || []).some(k => k.startsWith(zy));
    One line per group, entries split by ;  Shown small in each tile's top right corner. */
 const EN_RAW = `
 我=I / me;你=you;他=he;她=she;我們=we;你們=you all;大家=everyone;自己=myself;別人=others;我的=my;你的=your;他們=they
-奶奶=Nainai;舒翔=Dage;舒博=Er-ge;淑敏=Dajie;淑婷=Erjie;瑞芳=Jennifer;喬琪=Jo;Dino=Dino;淑媛=Ersao;許喬傑=Dino;曾英勳=Frisco;英哲=Simon;嫚珊=Susanna;雅棻=Samantha;醫生=doctor;護理師=nurse;看護=caregiver;家人=family;朋友=friend;爸爸=dad;媽媽=mom;兒子=son;女兒=daughter;孫子=grandson;孫女=granddaughter;太太=wife;老婆=wife;哥哥=older brother;姊姊=older sister;弟弟=younger brother;妹妹=younger sister;媳婦=daughter-in-law;女婿=son-in-law;親戚=relatives;鄰居=neighbor;小孩=child;主治醫生=attending doctor;復健師=therapist;社工=social worker;牧師=pastor;法師=monk;藥師=pharmacist;營養師=dietitian;呼吸治療師=respiratory therapist;志工=volunteer;隔壁床=next bed
+奶奶=Nainai;舒翔=Dage;舒博=Er-ge;淑敏=Dajie;淑婷=Erjie;瑞芳=Jennifer;喬琪=Jo;Dino=Dino;淑媛=Ersao;許喬傑=Dino;曾英勳=Frisco;英哲=Simon;嫚珊=Susanna;雅棻=Samantha;清木叔叔=Uncle Ching-Mu;醫生=doctor;護理師=nurse;看護=caregiver;家人=family;朋友=friend;爸爸=dad;媽媽=mom;兒子=son;女兒=daughter;孫子=grandson;孫女=granddaughter;太太=wife;老婆=wife;哥哥=older brother;姊姊=older sister;弟弟=younger brother;妹妹=younger sister;媳婦=daughter-in-law;女婿=son-in-law;親戚=relatives;鄰居=neighbor;小孩=child;主治醫生=attending doctor;復健師=therapist;社工=social worker;牧師=pastor;法師=monk;藥師=pharmacist;營養師=dietitian;呼吸治療師=respiratory therapist;志工=volunteer;隔壁床=next bed
 想要=want;要=want / need;需要=need;想=want to / think;可以=can / may;會=will / can;能=able to;喜歡=like;打算=plan to;應該=should;希望=hope;試試看=try it
 不要=don't want;不=not;沒有=don't have;不用=no need;不行=not OK;不想=don't want to;不能=can't;不會=won't;不好=not good;不對=wrong;不夠=not enough;不痛=no pain;沒=not;別=don't
 好=good / OK;是=yes / is;不是=no / isn't;對=right;好的=OK;謝謝=thank you;對不起=sorry;沒關係=it's OK;沒事=I'm fine;知道=know;不知道=don't know;還好=not bad;好多了=much better;辛苦了=thanks for your work;加油=keep going;放心=don't worry;別擔心=don't worry;早安=good morning;晚安=good night;再見=goodbye;好啊=sure;好吧=fine;對啊=yes, right;沒錯=correct;真的=really;真的嗎=really?;是嗎=is that so?;不客氣=you're welcome;拜託=please;麻煩你=please help;請=please;等等=wait;算了=forget it;隨便=whatever;都可以=either is fine;懂=understand;聽不懂=don't understand;聽不到=can't hear;看不到=can't see;看不清楚=can't see clearly;你好=hello;吃飽了嗎=have you eaten?;慢走=take care;小心=careful;保重=take care;恭喜=congratulations;生日快樂=happy birthday;新年快樂=happy new year
@@ -3550,11 +3551,13 @@ const EN_RAW = `
 `;
 
 /* ---------- Topic tree (the start screen) ----------
-   Each line is 中文|English. Two spaces of indent per level. A line with children opens a new screen;
-   a line without children is said out loud and added to the sentence. |board opens the word board.
+   Each line is 中文|English, then optional extras. Two spaces of indent per level.
+   A line with children opens a new screen; a line without children is said out loud and added to the sentence.
+   |join:我想吃 on a topic puts 我想吃 in front of whatever is picked inside it (我想吃 + 牛肉麵 = 我想吃牛肉麵).
+   |solo on an item (or a group) skips that join, for items that are already a whole sentence.
    |say:大哥 makes the voice say 大哥 instead of the name on the tile. */
 const TOPICS_RAW = `
-痛|Pain
+我好痛|It hurts
   頭痛|Headache
   胸口痛|Chest pain
   肚子痛|Stomachache
@@ -3570,29 +3573,33 @@ const TOPICS_RAW = `
   一直痛|Constant pain
   一陣一陣痛|Comes and goes
   刺痛|Sharp pain
-  要止痛藥|Need painkiller
+  我要止痛藥|I need a painkiller
   比較不痛了|Hurts less now
   不痛了|No more pain
-不舒服|Uncomfortable
-  冷|Cold
-  熱|Hot
-  癢|Itchy
-  喘|Short of breath
+我不舒服|I feel unwell
+  好冷|Cold
+  好熱|Hot
+  好癢|Itchy
+  好喘|Short of breath
   想吐|Nauseous
   頭暈|Dizzy
-  麻|Numb
-  悶|Stuffy
+  手腳麻|Numb
+  胸口悶|Chest feels tight
   抽筋|Cramp
   口乾|Dry mouth
   咳嗽|Cough
   有痰|Phlegm
+  幫我抽痰|Suction my phlegm
   發燒|Feverish
   流汗|Sweating
-  腫|Swollen
   沒力氣|Weak
   怪怪的|Feels strange
-  心悸|Heart racing
-喝|Drink
+  心跳很快|Heart racing
+  管子不舒服|Tube bothers me
+  點滴怪怪的|IV feels wrong
+  手綁著不舒服|Restraints hurt
+  幫我解開|Untie me
+我想喝|I want to drink|join:我想喝
   溫水|Warm water
   冰水|Cold water
   熱水|Hot water
@@ -3602,17 +3609,17 @@ const TOPICS_RAW = `
   豆漿|Soy milk
   果汁|Juice
   運動飲料|Sports drink
-  口渴|I'm thirsty
-  一小口|Just a sip
-  吸管|Straw
   米漿|Rice milk
   奶茶|Milk tea
   養樂多|Yakult
   烏龍茶|Oolong tea
   安素|Ensure
-  喝不下|Can't drink
-吃|Food
-  吃飯|About eating
+  我口渴|I'm thirsty|solo
+  喝一小口|Just a sip|solo
+  用吸管|With a straw|solo
+  喝不下|Can't drink|solo
+我想吃|I want to eat|join:我想吃
+  吃飯的事|About eating|solo
     我餓了|I'm hungry
     我不餓|Not hungry
     吃不下|Can't eat
@@ -3722,37 +3729,41 @@ const TOPICS_RAW = `
     冰淇淋|Ice cream
     果凍|Jelly
     巧克力|Chocolate
-廁所|Toilet
+我要上廁所|I need the toilet|join:我要
+  上廁所|Go to the toilet
   尿尿|Pee
   大便|Poop
   換尿布|Change diaper
   便盆|Bedpan
   尿壺|Urinal
-  尿袋滿了|Urine bag full
-  尿不出來|Can't pee
-  便秘|Constipated
-  拉肚子|Diarrhea
-  尿布濕了|Diaper is wet
-  擦屁股|Wipe me
-  放屁|Gas
-身體姿勢|Position
+  尿袋滿了|Urine bag full|solo
+  尿布濕了|Diaper is wet|solo
+  尿不出來|Can't pee|solo
+  便秘|Constipated|solo
+  拉肚子|Diarrhea|solo
+  幫我擦屁股|Wipe me|solo
+  放屁|Gas|solo
+幫我動一下|Help me move|join:幫我
   坐起來|Sit up
   躺下|Lie down
   翻身|Turn over
-  床搖高|Raise the bed
-  床搖低|Lower the bed
-  枕頭|Pillow
-  腳抬高|Raise my legs
+  把床搖高|Raise the bed
+  把床搖低|Lower the bed
+  墊枕頭|Adjust my pillow
+  把腳抬高|Raise my legs
   往上移|Move me up
   下床|Get out of bed
-  側躺|Lie on side
+  側躺|Lie on my side
   按摩|Massage
   抓癢|Scratch
-  扶我|Help me up
-  坐輪椅|Wheelchair
-  走一走|Walk a little
-  不要動我|Don't move me
-叫人|Call someone
+  扶我起來|Help me up|solo
+  我想坐輪椅|Wheelchair|solo
+  我想走一走|Walk a little|solo
+  我想出去走走|Go outside|solo
+  不要動我|Don't move me|solo
+我想見|I want to see|join:我想見
+  叫護士|Call the nurse|solo
+  叫醫生|Call the doctor|solo
   奶奶|Nainai
   舒翔|Dage|say:大哥
   舒博|Er-ge|say:二哥
@@ -3760,18 +3771,16 @@ const TOPICS_RAW = `
   淑婷|Erjie|say:二姊
   瑞芳|Jennifer|say:大嫂
   淑媛|Ersao|say:二嫂
-  叫護士|Call the nurse
-  叫醫生|Call the doctor
   許喬傑|Dino|say:迪諾
   喬琪|Jo|say:琪琪
   雅棻|Samantha
   嫚珊|Susanna
   英哲|Simon
   曾英勳|Frisco
-  大姑丈||say:大姑丈
-  叫看護|Call the caregiver
+  大姑丈|
+  清木叔叔|Uncle Ching-Mu
   牧師|Pastor
-東西|Things I need
+幫我拿|Bring me|join:幫我拿
   眼鏡|Glasses
   手機|Phone
   棉被|Blanket
@@ -3809,7 +3818,7 @@ const TOPICS_RAW = `
   我想想|Let me think
   沒事|I'm fine
   對不起|Sorry
-心情|Feelings
+我覺得|I feel|join:我覺得
   害怕|Scared
   無聊|Bored
   寂寞|Lonely
@@ -3821,124 +3830,126 @@ const TOPICS_RAW = `
   累|Tired
   想家|Homesick
   放心|Relieved
-  好多了|Feeling better
+  好多了|Better
   不好|Not good
-  想哭|Want to cry
-  謝謝你們|Thank you all
-  對不起|Sorry
-  我愛你們|I love you all
-  不要擔心|Don't worry
-家人|Family
+  想哭|Like crying
+  很幸福|Blessed
+跟家人說|To my family
   我想你|I miss you
+  我想念大家|I miss everyone
   誰會來|Who is coming?
   什麼時候來|When will you come?
   吃飽了嗎|Have you eaten?
   回去休息|Go home and rest
   路上小心|Be safe on the way
   不要擔心|Don't worry
-  我愛你|I love you
-  謝謝你|Thank you
-  奶奶好嗎|Is Grandma OK?
-  孫子|Grandchildren
-  看照片|See photos
   陪我|Stay with me
+  我愛你|I love you
+  我愛你們|I love you all
+  謝謝你|Thank you
+  謝謝你們|Thank you all
+  對不起|Sorry
+  奶奶好嗎|Is Grandma OK?
   早點回去|Go back early
   辛苦了|Thanks for your work
-  打電話|Phone call
-  視訊|Video call
-睡覺|Sleep
-  想睡|Sleepy
-  睡不著|Can't sleep
-  太吵|Too noisy
-  關燈|Lights off
-  開燈|Lights on
-  太亮|Too bright
-  拉窗簾|Close curtains
-  安眠藥|Sleeping pill
-  做惡夢|Bad dream
-  耳塞|Earplugs
-  眼罩|Eye mask
-  叫醒我|Wake me up
-  不要吵我|Don't disturb me
-清潔|Wash up
-  擦臉|Wipe face
-  刷牙|Brush teeth
-  漱口|Rinse mouth
-  洗澡|Bath
-  擦身體|Sponge bath
-  換衣服|Change clothes
-  刮鬍子|Shave
-  洗頭|Wash hair
-  剪指甲|Cut nails
-  擦嘴|Wipe mouth
-  梳頭|Comb hair
-  擦乳液|Lotion
-  護唇膏|Lip balm
-  換床單|Change sheets
-醫療|Medical
-  吃藥|Take medicine
-  止痛藥|Painkiller
-  點滴|IV drip
-  管子不舒服|Tube bothers me
-  抽痰|Suction phlegm
-  量血壓|Blood pressure
-  檢查|Test
-  報告|Results
-  什麼時候出院|When can I go home?
-  打針|Injection
-  氧氣|Oxygen
-  拔管|Remove the tube
-  手綁著|Hands are tied
-  解開|Untie me
-  我的病|My illness
-  問醫生|Ask the doctor
-  開刀|Surgery
-  復健|Rehab
-時間|Time
-  現在|Now
-  今天|Today
-  明天|Tomorrow
-  昨天|Yesterday
-  早上|Morning
-  下午|Afternoon
-  晚上|Evening
-  幾點|What time is it?
-  多久|How long?
-  什麼時候|When?
-  等一下|Later
-  星期幾|What day is it?
-  禮拜天|Sunday
-  很久|A long time
-信仰|Faith
-  禱告|Pray
-  幫我禱告|Pray for me
-  上帝|God
-  耶穌|Jesus
-  教會|Church
+我想打電話|I want to call|join:我想打電話給
+  奶奶|Nainai
+  舒翔|Dage|say:大哥
+  舒博|Er-ge|say:二哥
+  淑敏|Dajie|say:大姊
+  淑婷|Erjie|say:二姊
+  瑞芳|Jennifer|say:大嫂
+  淑媛|Ersao|say:二嫂
+  許喬傑|Dino|say:迪諾
+  喬琪|Jo|say:琪琪
+  雅棻|Samantha
+  嫚珊|Susanna
+  英哲|Simon
+  曾英勳|Frisco
+  大姑丈|
+  清木叔叔|Uncle Ching-Mu
   牧師|Pastor
-  聖經|Bible
-  唱詩歌|Sing hymns
+  我想視訊|Video call|solo
+我想睡覺|I want to sleep
+  睡不著|Can't sleep
+  太吵了|Too noisy
+  幫我關燈|Lights off
+  幫我開燈|Lights on
+  太亮了|Too bright
+  幫我拉窗簾|Close the curtains
+  我要安眠藥|Sleeping pill
+  做惡夢|Bad dream
+  我要耳塞|Earplugs
+  我要眼罩|Eye mask
+  等一下叫醒我|Wake me later
+  不要吵我|Don't disturb me
+幫我洗|Help me wash up|join:幫我
+  擦臉|Wipe my face
+  刷牙|Brush my teeth
+  漱口|Rinse my mouth
+  洗澡|Bathe me
+  擦身體|Sponge bath
+  換衣服|Change my clothes
+  刮鬍子|Shave me
+  洗頭|Wash my hair
+  剪指甲|Cut my nails
+  擦嘴|Wipe my mouth
+  梳頭|Comb my hair
+  擦乳液|Put on lotion
+  擦護唇膏|Lip balm
+  換床單|Change the sheets
+我想問|I want to ask
+  什麼時候出院|When can I go home?
+  現在幾點|What time is it?
+  今天幾號|What's the date?
+  今天禮拜幾|What day is it?
+  我的病怎麼樣|How is my illness?
+  檢查結果呢|Test results?
+  醫生什麼時候來|When is the doctor coming?
+  還要多久|How much longer?
+  什麼時候拔管|When does the tube come out?
+  什麼時候可以吃東西|When can I eat?
+  這是什麼藥|What is this medicine?
+  為什麼要打針|Why the injection?
+  等一下要做什麼|What happens next?
+  我可以回家嗎|Can I go home?
+我想禱告|I want to pray
+  幫我禱告|Pray for me
+  一起禱告|Pray together
   感謝主|Thank the Lord
   阿們|Amen
-  主日|Sunday service
-  弟兄姊妹|Church friends
+  我想去教會|I want to go to church
+  我想見牧師|I want to see the pastor
+  唱詩歌|Sing hymns
+  讀聖經給我聽|Read me the Bible
+  主保佑|God bless
   平安|Peace
-娛樂|Entertainment
-  看電視|Watch TV
-  看新聞|Watch news
-  聽音樂|Listen to music
-  聽收音機|Listen to radio
-  看報紙|Read newspaper
-  轉台|Change channel
-  大聲一點|Louder
-  小聲一點|Quieter
-  出去走走|Go outside
-  看照片|See photos
-  聊天|Chat
-  下棋|Play chess
-  看球賽|Watch sports
-  曬太陽|Sit in the sun
-造句|Build a sentence|board
+我想看|I want to watch|join:我想看
+  電視|TV
+  新聞|News
+  報紙|Newspaper
+  照片|Photos
+  球賽|Sports
+  連續劇|TV drama
+  歌仔戲|Taiwanese opera
+  外面|Outside
+  孫子|Grandchildren
+  轉台|Change channel|solo
+  大聲一點|Louder|solo
+  小聲一點|Quieter|solo
+  我想聊天|Chat|solo
+  我想下棋|Play chess|solo
+  我想曬太陽|Sit in the sun|solo
+我想聽|I want to listen|join:我想聽
+  音樂|Music
+  收音機|Radio
+  詩歌|Hymns
+  新聞|News
+  台語歌|Taiwanese songs
+  老歌|Old songs
+  聖經|Bible
+  故事|Stories
+  你說話|You talking
 `;
 
 /* ---------- State ---------- */
@@ -3968,10 +3979,14 @@ const TREE = (() => {
   for (const line of TOPICS_RAW.split("\n")) {
     if (!line.trim()) continue;
     const depth = Math.floor((line.length - line.trimStart().length) / 2);
-    const [zh, en, extra = ""] = line.trim().split("|");
-    const say = extra.startsWith("say:") ? extra.slice(4) : "";
-    const node = { zh, en: en || "", kind: say ? "" : extra, kids: [] };
-    if (say) SAY[zh] = say;
+    const [zh, en, ...extras] = line.trim().split("|");
+    const node = { zh, en: en || "", join: "", solo: false, kind: "", kids: [] };
+    for (const x of extras) {
+      if (x.startsWith("say:")) SAY[zh] = x.slice(4);
+      else if (x.startsWith("join:")) node.join = x.slice(5);
+      else if (x === "solo") node.solo = true;
+      else node.kind = x;
+    }
     while (stack[stack.length - 1].depth >= depth) stack.pop();
     stack[stack.length - 1].node.kids.push(node);
     stack.push({ depth, node });
@@ -4051,8 +4066,21 @@ function blankTile() {
 }
 
 /* ---------- Word board ---------- */
+/* Topic picks like 我想吃牛肉麵 are not single board words. Split them (longest board word first) so the
+   predictor sees 我想 吃 牛肉麵 and can suggest what comes next. */
+function splitWord(w) {
+  if (KEYS[w]) return [w];
+  const out = [];
+  for (let i = 0; i < w.length;) {
+    let L = Math.min(MAXLEN, w.length - i);
+    while (L > 1 && !KEYS[w.slice(i, i + L)]) L--;
+    out.push(w.slice(i, i + L)); i += L;
+  }
+  return out;
+}
+const forPredict = () => state.sentence.flatMap(splitWord);
 function candidates() {
-  return rankedGroups(state.sentence).flat().filter(w => matches(w, state.zy));
+  return rankedGroups(forPredict()).flat().filter(w => matches(w, state.zy));
 }
 function layout() {
   const gap = 10, size = SIZES[state.size];
@@ -4070,7 +4098,7 @@ function renderWords() {
      the next page, and every other word after that. A Zhuyin filter shows one plain list instead. */
   let all;
   if (state.sentence.length && !state.zy) {
-    const [best, near, ...rest] = rankedGroups(state.sentence);
+    const [best, near, ...rest] = rankedGroups(forPredict());
     const pad = g => g.length ? [...g, ...Array((per - g.length % per) % per).fill(null)] : [];
     all = [...pad(best), ...pad(near), ...rest.flat()];
   } else all = candidates();
@@ -4118,13 +4146,21 @@ function renderTopics() {
 function openNode(k, btn) {
   btn.classList.add("hit");
   keepAwake();
-  speak(sayOf(k.zh));
+  // Inside a topic like 我想吃, a pick is said and added as 我想吃 + the pick, unless it or its group is solo.
+  const top = state.path[0];
+  const lead = top && top.join && !k.solo && !state.path.some(n => n.solo) ? top.join : "";
+  speak(lead + sayOf(k.zh));
   setTimeout(() => {
     state.page = 0;
     if (k.kind === "board") { state.mode = "words"; render(); return; }
     if (k.kids.length) { state.path.push(k); render(); return; }
     // A final choice: add it to the sentence and go back to the start screen.
-    state.sentence.push(k.zh); state.joins.push([]);
+    const word = lead + k.zh;
+    if (lead) {
+      if (!TREE_EN[word] && k.en) TREE_EN[word] = `${top.en}: ${k.en}`;
+      if (SAY[k.zh]) SAY[word] = lead + SAY[k.zh];
+    }
+    state.sentence.push(word); state.joins.push([]);
     state.path = [];
     resetClear();
     render(true);
@@ -4181,6 +4217,7 @@ function renderBar() {
   $("upBtn").hidden = !topics;
   $("upBtn").disabled = !state.path.length;
   $("zyBtn").hidden = topics;
+  $("spellBtn").hidden = !topics;
   $("sizeBtn").hidden = topics;
   setLabel($("muteBtn"), state.muted ? "聲音 關" : "聲音 開", state.muted ? "Sound off" : "Sound on");
   $("muteBtn").setAttribute("aria-pressed", String(!state.muted));
@@ -4216,7 +4253,11 @@ function resetClear() {
 }
 
 /* ---------- Controls ---------- */
-$("speakBtn").addEventListener("click", () => { keepAwake(); speak(state.sentence.map(sayOf).join("")); });
+$("speakBtn").addEventListener("click", () => { keepAwake(); speak(state.sentence.map((w, i, a) => {
+  // Pause between whole phrases from the topic screens (they are not single board words).
+  const pause = i < a.length - 1 && (!KEYS[w] || !KEYS[a[i + 1]]);
+  return sayOf(w) + (pause ? "，" : "");
+}).join("")); });
 $("backBtn").addEventListener("click", () => {
   const j = state.joins[state.joins.length - 1];
   if (j && j.length) state.sentence[state.sentence.length - 1] = j.pop();
@@ -4237,6 +4278,9 @@ $("clearBtn").addEventListener("click", () => {
 });
 $("homeBtn").addEventListener("click", () => {
   state.mode = "topics"; state.path = []; state.page = 0; state.zy = ""; render();
+});
+$("spellBtn").addEventListener("click", () => {
+  keepAwake(); speak("自己說"); state.mode = "words"; state.page = 0; render();
 });
 $("upBtn").addEventListener("click", () => {
   state.path.pop(); state.page = 0; render();
