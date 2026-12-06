@@ -96,7 +96,15 @@ button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
   border: 2px solid var(--line); border-radius: 14px;
   display: flex; align-items: center; justify-content: center;
   padding: 4px 8px; line-height: 1.1; white-space: nowrap; overflow: hidden;
-  transition: transform 150ms ease, background-color 150ms ease;
+  transition: transform 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+}
+/* Mouse hover: the word under the pointer lights up bright yellow. Touch screens skip this so a tapped tile doesn't stay lit. */
+@media (hover: hover) {
+  .word:not(.blank):hover {
+    background: #ffd84d; border-color: #ffb800; color: #1b1407;
+    box-shadow: 0 0 0 4px rgba(255, 200, 0, .45), 0 0 26px 6px rgba(255, 210, 40, .7);
+    transform: scale(1.04); position: relative; z-index: 1;
+  }
 }
 .word:active { transform: scale(.97); }
 .word.hit { background: var(--mark); border-color: var(--mark); color: var(--on-mark); }
