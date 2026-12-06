@@ -3576,6 +3576,39 @@ const TOPICS_RAW = `
   要止痛藥|Need a painkiller
   比較不痛了|Hurts less now
   不痛了|No more pain
+想上廁所|Need the toilet|join:想
+  上廁所|Go to the toilet
+  尿尿|Pee
+  大便|Poop
+  換尿布|Change diaper
+  用便盆|Use the bedpan
+  用尿壺|Use the urinal
+  尿袋滿了|Urine bag full|solo
+  尿布濕了|Diaper is wet|solo
+  尿不出來|Can't pee|solo
+  便秘|Constipated|solo
+  拉肚子|Diarrhea|solo
+  幫我擦屁股|Wipe me|solo
+  放屁|Gas|solo
+想喝|Want to drink|join:想喝
+  溫水|Warm water
+  冰水|Cold water
+  熱水|Hot water
+  茶|Tea
+  咖啡|Coffee
+  牛奶|Milk
+  豆漿|Soy milk
+  果汁|Juice
+  運動飲料|Sports drink
+  米漿|Rice milk
+  奶茶|Milk tea
+  養樂多|Yakult
+  烏龍茶|Oolong tea
+  安素|Ensure
+  口渴|Thirsty|solo
+  喝一小口|Just a sip|solo
+  用吸管|With a straw|solo
+  喝不下|Can't drink|solo
 不舒服|Feeling unwell
   好冷|Cold
   好熱|Hot
@@ -3599,25 +3632,43 @@ const TOPICS_RAW = `
   點滴怪怪的|IV feels wrong
   手綁著不舒服|Restraints hurt
   幫我解開|Untie me
-想喝|Want to drink|join:想喝
-  溫水|Warm water
-  冰水|Cold water
-  熱水|Hot water
-  茶|Tea
-  咖啡|Coffee
-  牛奶|Milk
-  豆漿|Soy milk
-  果汁|Juice
-  運動飲料|Sports drink
-  米漿|Rice milk
-  奶茶|Milk tea
-  養樂多|Yakult
-  烏龍茶|Oolong tea
-  安素|Ensure
-  口渴|Thirsty|solo
-  喝一小口|Just a sip|solo
-  用吸管|With a straw|solo
-  喝不下|Can't drink|solo
+想動一下|Want to move|join:想
+  坐起來|Sit up
+  躺下|Lie down
+  翻身|Turn over
+  把床搖高|Raise the bed
+  把床搖低|Lower the bed
+  墊枕頭|Adjust my pillow
+  把腳抬高|Raise my legs
+  往上移|Move me up
+  下床|Get out of bed
+  側躺|Lie on my side
+  按摩|Massage
+  抓癢|Scratch
+  扶我起來|Help me up|solo
+  想坐輪椅|Wheelchair|solo
+  想走一走|Walk a little|solo
+  想出去走走|Go outside|solo
+  不要動我|Don't move me|solo
+回答|Quick answers
+  是|Yes
+  不是|No
+  好|OK
+  不要|Don't want
+  等一下|Wait
+  不知道|Don't know
+  謝謝|Thank you
+  對|Right
+  不對|Wrong
+  再說一次|Say it again
+  聽不懂|Don't understand
+  沒關係|It's OK
+  可以|Can do
+  不可以|Can't
+  不用了|No need
+  想一想|Let me think
+  沒事|I'm fine
+  對不起|Sorry
 想吃|Want to eat|join:想吃
   吃飯的事|About eating|solo
     餓了|Hungry
@@ -3716,9 +3767,25 @@ const TOPICS_RAW = `
     蚵仔|Oysters
     花枝|Cuttlefish
     螃蟹|Crab
-    魚丸|Fish balls
+    龍蝦|Lobster
     虱目魚|Milkfish
     鮭魚|Salmon
+  日本料理|Japanese food
+    壽司|Sushi
+    生魚片|Sashimi
+    拉麵|Ramen
+    烏龍麵|Udon
+    蕎麥麵|Soba
+    天婦羅|Tempura
+    豬排飯|Pork katsu rice
+    親子丼|Chicken and egg rice bowl
+    牛丼|Beef rice bowl
+    鰻魚飯|Eel rice
+    日式咖哩飯|Japanese curry rice
+    茶碗蒸|Japanese steamed egg
+    味噌湯|Miso soup
+    關東煮|Oden
+    章魚燒|Takoyaki
   青菜|Vegetables & eggs
     青菜|Greens
     高麗菜|Cabbage
@@ -3749,38 +3816,6 @@ const TOPICS_RAW = `
     冰淇淋|Ice cream
     果凍|Jelly
     巧克力|Chocolate
-想上廁所|Need the toilet|join:想
-  上廁所|Go to the toilet
-  尿尿|Pee
-  大便|Poop
-  換尿布|Change diaper
-  用便盆|Use the bedpan
-  用尿壺|Use the urinal
-  尿袋滿了|Urine bag full|solo
-  尿布濕了|Diaper is wet|solo
-  尿不出來|Can't pee|solo
-  便秘|Constipated|solo
-  拉肚子|Diarrhea|solo
-  幫我擦屁股|Wipe me|solo
-  放屁|Gas|solo
-想動一下|Want to move|join:想
-  坐起來|Sit up
-  躺下|Lie down
-  翻身|Turn over
-  把床搖高|Raise the bed
-  把床搖低|Lower the bed
-  墊枕頭|Adjust my pillow
-  把腳抬高|Raise my legs
-  往上移|Move me up
-  下床|Get out of bed
-  側躺|Lie on my side
-  按摩|Massage
-  抓癢|Scratch
-  扶我起來|Help me up|solo
-  想坐輪椅|Wheelchair|solo
-  想走一走|Walk a little|solo
-  想出去走走|Go outside|solo
-  不要動我|Don't move me|solo
 想見|Want to see|join:想見
   叫護士|Call the nurse|solo
   叫醫生|Call the doctor|solo
@@ -3819,25 +3854,34 @@ const TOPICS_RAW = `
   紙筆|Pen and paper
   外套|Jacket
   充電器|Charger
-回答|Quick answers
-  是|Yes
-  不是|No
-  好|OK
-  不要|Don't want
-  等一下|Wait
-  不知道|Don't know
-  謝謝|Thank you
-  對|Right
-  不對|Wrong
-  再說一次|Say it again
-  聽不懂|Don't understand
-  沒關係|It's OK
-  可以|Can do
-  不可以|Can't
-  不用了|No need
-  想一想|Let me think
-  沒事|I'm fine
-  對不起|Sorry
+想睡|Sleepy
+  睡不著|Can't sleep
+  太吵了|Too noisy
+  幫我關燈|Lights off
+  幫我開燈|Lights on
+  太亮了|Too bright
+  幫我拉窗簾|Close the curtains
+  要安眠藥|Sleeping pill
+  做惡夢|Bad dream
+  要耳塞|Earplugs
+  要眼罩|Eye mask
+  等一下叫醒我|Wake me later
+  不要吵我|Don't disturb me
+想問|Want to ask
+  什麼時候出院|When can I go home?
+  現在幾點|What time is it?
+  今天幾號|What's the date?
+  今天禮拜幾|What day is it?
+  我的病怎麼樣|How is my illness?
+  檢查結果呢|Test results?
+  醫生什麼時候來|When is the doctor coming?
+  還要多久|How much longer?
+  什麼時候拔管|When does the tube come out?
+  什麼時候可以吃東西|When can I eat?
+  這是什麼藥|What is this medicine?
+  為什麼要打針|Why the injection?
+  等一下要做什麼|What happens next?
+  可以回家嗎|Can I go home?
 覺得|Feeling|join:覺得
   害怕|Scared
   無聊|Bored
@@ -3854,6 +3898,21 @@ const TOPICS_RAW = `
   不好|Not good
   想哭|Like crying
   很幸福|Blessed
+想洗一洗|Want to wash up|join:想
+  擦臉|Wipe my face
+  刷牙|Brush my teeth
+  漱口|Rinse my mouth
+  洗澡|Bathe me
+  擦身體|Sponge bath
+  換衣服|Change my clothes
+  刮鬍子|Shave me
+  洗頭|Wash my hair
+  剪指甲|Cut my nails
+  擦嘴|Wipe my mouth
+  梳頭|Comb my hair
+  擦乳液|Put on lotion
+  擦護唇膏|Lip balm
+  換床單|Change the sheets
 跟家人說|To my family
   想你|Miss you
   想念大家|Miss everyone
@@ -3890,49 +3949,6 @@ const TOPICS_RAW = `
   清木叔叔|Uncle Ching-Mu
   牧師|Pastor
   想視訊|Video call|solo
-想睡|Sleepy
-  睡不著|Can't sleep
-  太吵了|Too noisy
-  幫我關燈|Lights off
-  幫我開燈|Lights on
-  太亮了|Too bright
-  幫我拉窗簾|Close the curtains
-  要安眠藥|Sleeping pill
-  做惡夢|Bad dream
-  要耳塞|Earplugs
-  要眼罩|Eye mask
-  等一下叫醒我|Wake me later
-  不要吵我|Don't disturb me
-想洗一洗|Want to wash up|join:想
-  擦臉|Wipe my face
-  刷牙|Brush my teeth
-  漱口|Rinse my mouth
-  洗澡|Bathe me
-  擦身體|Sponge bath
-  換衣服|Change my clothes
-  刮鬍子|Shave me
-  洗頭|Wash my hair
-  剪指甲|Cut my nails
-  擦嘴|Wipe my mouth
-  梳頭|Comb my hair
-  擦乳液|Put on lotion
-  擦護唇膏|Lip balm
-  換床單|Change the sheets
-想問|Want to ask
-  什麼時候出院|When can I go home?
-  現在幾點|What time is it?
-  今天幾號|What's the date?
-  今天禮拜幾|What day is it?
-  我的病怎麼樣|How is my illness?
-  檢查結果呢|Test results?
-  醫生什麼時候來|When is the doctor coming?
-  還要多久|How much longer?
-  什麼時候拔管|When does the tube come out?
-  什麼時候可以吃東西|When can I eat?
-  這是什麼藥|What is this medicine?
-  為什麼要打針|Why the injection?
-  等一下要做什麼|What happens next?
-  可以回家嗎|Can I go home?
 想禱告|Want to pray
   幫我禱告|Pray for me
   一起禱告|Pray together
