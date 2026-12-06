@@ -238,7 +238,7 @@ button small { display: block; font-family: var(--ui); font-size: 12px; font-wei
    A word can have more than one reading, split by commas. */
 const RAW = {
   pron:   "我:ㄨㄛ 你:ㄋㄧ 他:ㄊㄚ 她:ㄊㄚ 我們:ㄨㄛ 你們:ㄋㄧ 大家:ㄉㄚ",
-  people: "奶奶:ㄋㄞ 舒翔:ㄕㄨ 舒博:ㄕㄨ 淑敏:ㄕㄨ 淑婷:ㄕㄨ 瑞芳:ㄖㄨㄟ 喬琪:ㄑㄧㄠ Dino:ㄉㄞ,ㄉㄧ 淑娞:ㄕㄨ " +
+  people: "奶奶:ㄋㄞ 舒翔:ㄕㄨ 舒博:ㄕㄨ 淑敏:ㄕㄨ 淑婷:ㄕㄨ 瑞芳:ㄖㄨㄟ 喬琪:ㄑㄧㄠ Dino:ㄉㄞ,ㄉㄧ 淑媛:ㄕㄨ 許喬傑:ㄒㄩ 曾英勳:ㄗㄥ,ㄘㄥ 大姑丈:ㄉㄚ 英哲:ㄧㄥ 嫚珊:ㄇㄢ 雅棻:ㄧㄚ " +
           "醫生:ㄧ 護理師:ㄏㄨ 看護:ㄎㄢ 家人:ㄐㄧㄚ 朋友:ㄆㄥ",
   want:   "想要:ㄒㄧㄤ 要:ㄧㄠ 需要:ㄒㄩ 想:ㄒㄧㄤ 可以:ㄎㄜ 會:ㄏㄨㄟ 能:ㄋㄥ 喜歡:ㄒㄧ",
   neg:    "不要:ㄅㄨ 不:ㄅㄨ 沒有:ㄇㄟ 不用:ㄅㄨ 不行:ㄅㄨ",
@@ -272,11 +272,11 @@ const RAW = {
 
 /* First screen: the words people most often start with in a hospital bed. */
 const START = "我 你 要 不要 痛 好 不是 是 謝謝 幫我 水 上廁所 想要 不舒服 冷 熱 " +
-  "奶奶 舒翔 舒博 淑敏 淑婷 瑞芳 喬琪 Dino 淑娞 醫生 護理師 叫 " +
+  "奶奶 舒翔 舒博 淑敏 淑婷 瑞芳 喬琪 Dino 淑媛 醫生 護理師 叫 " +
   "什麼 哪裡 現在 等一下 沒有 可以 回家 口渴 累 睡覺 對不起 我們";
 
 /* Word groups reused inside the lists below. */
-const NAMES = "奶奶 舒翔 舒博 淑敏 淑婷 瑞芳 喬琪 Dino 淑娞";
+const NAMES = "奶奶 舒翔 舒博 淑敏 淑婷 瑞芳 喬琪 Dino 淑媛 許喬傑 英哲 嫚珊 雅棻 曾英勳 大姑丈";
 const WANTS = "喝 吃 上廁所 尿尿 大便 睡覺 休息 翻身 坐起來 躺下 回家 出去 看 見 叫 洗澡 擦臉 刷牙 漱口 換尿布 抽痰 按摩 抓癢 聽 拿 打電話 水 咖啡 藥 止痛藥";
 const FEELS = "痛 冷 熱 累 餓 口渴 不舒服 舒服 好 想睡 喘 癢 擔心 怕 開心 無聊 難過 悶 吵";
 
@@ -459,7 +459,7 @@ const NEXT_OWN = `
 我的>眼鏡 手機 假牙 衣服 錢包 拖鞋 手錶 照片 東西 家人 頭 手 腳 背 肚子
 你的>手機 東西 衣服 錢包 照片 家人 小孩
 他們>來 在 呢 回家 好 嗎 說 去 什麼時候 哪裡 一起
-舒翔|舒博|淑敏|淑婷|瑞芳|喬琪|Dino|淑娞>來 呢 在 好 嗎 回家 謝謝 辛苦了 幫我 什麼時候 哪裡 去 吃 你 我 愛 不要 等一下 叫 說 陪
+舒翔|舒博|淑敏|淑婷|瑞芳|喬琪|Dino|淑媛|許喬傑|英哲|嫚珊|雅棻|曾英勳|大姑丈>來 呢 在 好 嗎 回家 謝謝 辛苦了 幫我 什麼時候 哪裡 去 吃 你 我 愛 不要 等一下 叫 說 陪
 奶奶>愛 想 陪 一起 說 叫 打電話
 爸爸|媽媽|兒子|女兒|孫子|孫女|太太|老婆|哥哥|姊姊|弟弟|妹妹|媳婦|女婿>來 呢 在 好 嗎 回家 謝謝 辛苦了 什麼時候 哪裡 想 愛 叫 陪 說 你 我 打電話
 親戚|鄰居|朋友|小孩|家人>來 呢 好 嗎 謝謝 什麼時候 看 探病 打電話 想 在 一起
@@ -3510,7 +3510,7 @@ const matches = (w, zy) => !zy || (KEYS[w] || []).some(k => k.startsWith(zy));
    One line per group, entries split by ;  Shown small in each tile's top right corner. */
 const EN_RAW = `
 我=I / me;你=you;他=he;她=she;我們=we;你們=you all;大家=everyone;自己=myself;別人=others;我的=my;你的=your;他們=they
-奶奶=Grandma;舒翔=Shu-Hsiang;舒博=Shu-Po;淑敏=Shu-Min;淑婷=Shu-Ting;瑞芳=Jui-Fang;喬琪=Chiao-Chi;Dino=Dino;淑娞=Shu-Nei;醫生=doctor;護理師=nurse;看護=caregiver;家人=family;朋友=friend;爸爸=dad;媽媽=mom;兒子=son;女兒=daughter;孫子=grandson;孫女=granddaughter;太太=wife;老婆=wife;哥哥=older brother;姊姊=older sister;弟弟=younger brother;妹妹=younger sister;媳婦=daughter-in-law;女婿=son-in-law;親戚=relatives;鄰居=neighbor;小孩=child;主治醫生=attending doctor;復健師=therapist;社工=social worker;牧師=pastor;法師=monk;藥師=pharmacist;營養師=dietitian;呼吸治療師=respiratory therapist;志工=volunteer;隔壁床=next bed
+奶奶=Nainai;舒翔=Dage;舒博=Er-ge;淑敏=Dajie;淑婷=Erjie;瑞芳=Jennifer;喬琪=Jo;Dino=Dino;淑媛=Ersao;許喬傑=Dino;曾英勳=Frisco;英哲=Simon;嫚珊=Susanna;雅棻=Samantha;醫生=doctor;護理師=nurse;看護=caregiver;家人=family;朋友=friend;爸爸=dad;媽媽=mom;兒子=son;女兒=daughter;孫子=grandson;孫女=granddaughter;太太=wife;老婆=wife;哥哥=older brother;姊姊=older sister;弟弟=younger brother;妹妹=younger sister;媳婦=daughter-in-law;女婿=son-in-law;親戚=relatives;鄰居=neighbor;小孩=child;主治醫生=attending doctor;復健師=therapist;社工=social worker;牧師=pastor;法師=monk;藥師=pharmacist;營養師=dietitian;呼吸治療師=respiratory therapist;志工=volunteer;隔壁床=next bed
 想要=want;要=want / need;需要=need;想=want to / think;可以=can / may;會=will / can;能=able to;喜歡=like;打算=plan to;應該=should;希望=hope;試試看=try it
 不要=don't want;不=not;沒有=don't have;不用=no need;不行=not OK;不想=don't want to;不能=can't;不會=won't;不好=not good;不對=wrong;不夠=not enough;不痛=no pain;沒=not;別=don't
 好=good / OK;是=yes / is;不是=no / isn't;對=right;好的=OK;謝謝=thank you;對不起=sorry;沒關係=it's OK;沒事=I'm fine;知道=know;不知道=don't know;還好=not bad;好多了=much better;辛苦了=thanks for your work;加油=keep going;放心=don't worry;別擔心=don't worry;早安=good morning;晚安=good night;再見=goodbye;好啊=sure;好吧=fine;對啊=yes, right;沒錯=correct;真的=really;真的嗎=really?;是嗎=is that so?;不客氣=you're welcome;拜託=please;麻煩你=please help;請=please;等等=wait;算了=forget it;隨便=whatever;都可以=either is fine;懂=understand;聽不懂=don't understand;聽不到=can't hear;看不到=can't see;看不清楚=can't see clearly;你好=hello;吃飽了嗎=have you eaten?;慢走=take care;小心=careful;保重=take care;恭喜=congratulations;生日快樂=happy birthday;新年快樂=happy new year
@@ -3551,7 +3551,8 @@ const EN_RAW = `
 
 /* ---------- Topic tree (the start screen) ----------
    Each line is 中文|English. Two spaces of indent per level. A line with children opens a new screen;
-   a line without children is said out loud and added to the sentence. |board opens the word board. */
+   a line without children is said out loud and added to the sentence. |board opens the word board.
+   |say:大哥 makes the voice say 大哥 instead of the name on the tile. */
 const TOPICS_RAW = `
 痛|Pain
   頭痛|Headache
@@ -3752,21 +3753,24 @@ const TOPICS_RAW = `
   走一走|Walk a little
   不要動我|Don't move me
 叫人|Call someone
+  奶奶|Nainai
+  舒翔|Dage|say:大哥
+  舒博|Er-ge|say:二哥
+  淑敏|Dajie|say:大姊
+  淑婷|Erjie|say:二姊
+  瑞芳|Jennifer|say:大嫂
+  淑媛|Ersao|say:二嫂
   叫護士|Call the nurse
   叫醫生|Call the doctor
+  許喬傑|Dino|say:迪諾
+  喬琪|Jo|say:琪琪
+  雅棻|Samantha
+  嫚珊|Susanna
+  英哲|Simon
+  曾英勳|Frisco
+  大姑丈||say:大姑丈
   叫看護|Call the caregiver
-  奶奶|Grandma
-  舒翔|Shu-Hsiang
-  舒博|Shu-Po
-  淑敏|Shu-Min
-  淑婷|Shu-Ting
-  瑞芳|Jui-Fang
-  喬琪|Chiao-Chi
-  Dino|Dino
-  淑娞|Shu-Nei
   牧師|Pastor
-  打電話|Phone call
-  視訊|Video call
 東西|Things I need
   眼鏡|Glasses
   手機|Phone
@@ -3840,6 +3844,8 @@ const TOPICS_RAW = `
   陪我|Stay with me
   早點回去|Go back early
   辛苦了|Thanks for your work
+  打電話|Phone call
+  視訊|Video call
 睡覺|Sleep
   想睡|Sleepy
   睡不著|Can't sleep
@@ -3954,13 +3960,18 @@ for (const line of EN_RAW.trim().split("\n")) for (const part of line.split(";")
   if (i > 0) EN[part.slice(0, i).trim()] = part.slice(i + 1).trim();
 }
 const TREE_EN = {};
+/* What the voice says for a tile, when it differs from the tile (family members by how he calls them). */
+const SAY = { Dino: "迪諾" };
+const sayOf = w => SAY[w] || w;
 const TREE = (() => {
   const root = { zh: "", en: "", kind: "", kids: [] }, stack = [{ depth: -1, node: root }];
   for (const line of TOPICS_RAW.split("\n")) {
     if (!line.trim()) continue;
     const depth = Math.floor((line.length - line.trimStart().length) / 2);
-    const [zh, en, kind] = line.trim().split("|");
-    const node = { zh, en: en || "", kind: kind || "", kids: [] };
+    const [zh, en, extra = ""] = line.trim().split("|");
+    const say = extra.startsWith("say:") ? extra.slice(4) : "";
+    const node = { zh, en: en || "", kind: say ? "" : extra, kids: [] };
+    if (say) SAY[zh] = say;
     while (stack[stack.length - 1].depth >= depth) stack.pop();
     stack[stack.length - 1].node.kids.push(node);
     stack.push({ depth, node });
@@ -4107,7 +4118,7 @@ function renderTopics() {
 function openNode(k, btn) {
   btn.classList.add("hit");
   keepAwake();
-  speak(k.zh);
+  speak(sayOf(k.zh));
   setTimeout(() => {
     state.page = 0;
     if (k.kind === "board") { state.mode = "words"; render(); return; }
@@ -4186,7 +4197,7 @@ function pick(w, btn) {
   btn.classList.add("hit");
   keepAwake();
   const i = state.sentence.length - 1;
-  speak(w.startsWith("+") ? state.sentence[i] + label(w) : w);
+  speak(sayOf(w.startsWith("+") ? state.sentence[i] + label(w) : w));
   setTimeout(() => {
     if (w.startsWith("+")) { state.joins[i].push(state.sentence[i]); state.sentence[i] += label(w); }
     else { state.sentence.push(w); state.joins.push([]); }
@@ -4205,7 +4216,7 @@ function resetClear() {
 }
 
 /* ---------- Controls ---------- */
-$("speakBtn").addEventListener("click", () => { keepAwake(); speak(state.sentence.join("")); });
+$("speakBtn").addEventListener("click", () => { keepAwake(); speak(state.sentence.map(sayOf).join("")); });
 $("backBtn").addEventListener("click", () => {
   const j = state.joins[state.joins.length - 1];
   if (j && j.length) state.sentence[state.sentence.length - 1] = j.pop();
