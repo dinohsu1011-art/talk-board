@@ -30,6 +30,8 @@
   --on-accent: #f3f6f2;
   --mark: #f0b23a;
   --on-mark: #1b1407;
+  --tint: #dcebe2;
+  --tint-line: #a9c7b7;
   --kai: "LXGW WenKai TC", "Kaiti TC", "BiauKai", "DFKai-SB", "PingFang TC", "Noto Sans TC", serif;
   --ui: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
 }
@@ -38,6 +40,7 @@
     --bg: #0e1412; --surface: #172420; --ink: #ecf2ee; --muted: #93a59c; --line: #2c3d36; --ctl: #1d2c27;
     --say-bg: #21473a; --say-ink: #f3f6f2; --say-muted: #93b4a6; --say-rule: #5a8c7a;
     --accent: #4f9a7f; --on-accent: #0b1410; --mark: #f0b23a; --on-mark: #1b1407;
+    --tint: #1f3a31; --tint-line: #3d6b5a;
     color-scheme: dark;
   }
 }
@@ -45,6 +48,7 @@
   --bg: #0e1412; --surface: #172420; --ink: #ecf2ee; --muted: #93a59c; --line: #2c3d36; --ctl: #1d2c27;
   --say-bg: #21473a; --say-ink: #f3f6f2; --say-muted: #93b4a6; --say-rule: #5a8c7a;
   --accent: #4f9a7f; --on-accent: #0b1410; --mark: #f0b23a; --on-mark: #1b1407;
+    --tint: #1f3a31; --tint-line: #3d6b5a;
   color-scheme: dark;
 }
 
@@ -69,7 +73,7 @@ button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
   min-height: clamp(84px, 14vh, 150px);
 }
 #sentence {
-  flex: 1; min-width: 0;
+  min-width: 0;
   font-family: var(--kai); font-weight: 700;
   font-size: clamp(34px, 6.2vw, 78px); line-height: 1.2;
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .14em;
@@ -79,6 +83,17 @@ button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
 #sentence .w.new { animation: pop 260ms ease-out; }
 #sentence .empty { font-weight: 400; font-size: clamp(20px, 3vw, 30px); color: var(--say-muted); border: 0; }
 @keyframes pop { from { transform: translateY(6px); opacity: .2; } to { transform: none; opacity: 1; } }
+.say-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+#gloss { font-family: var(--ui); font-size: clamp(14px, 1.9vw, 21px); line-height: 1.3; color: var(--say-muted); }
+#gloss:empty { display: none; }
+.speak {
+  flex: none; align-self: stretch; min-width: 88px; border: 0; border-radius: 14px;
+  background: var(--mark); color: var(--on-mark); font-size: 22px; font-weight: 800;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0 10px;
+}
+.speak[disabled] { opacity: .35; cursor: default; }
+.speak:active { transform: scale(.97); }
+button small { display: block; font-family: var(--ui); font-size: 12px; font-weight: 600; opacity: .8; line-height: 1.2; letter-spacing: .01em; }
 .say-actions { display: flex; flex-direction: column; gap: 8px; flex: none; }
 .say-actions button {
   background: transparent; color: var(--say-ink);
@@ -107,6 +122,21 @@ button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
   }
 }
 .word:active { transform: scale(.97); }
+.word { position: relative; }
+.word .zh { display: block; }
+.word .en {
+  position: absolute; top: 6px; right: 9px; max-width: calc(100% - 18px);
+  font-family: var(--ui); font-weight: 600; font-size: var(--en-size, 13px); line-height: 1.15;
+  color: var(--muted); text-align: right; white-space: normal;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.word.has-en { padding-top: calc(var(--en-size, 13px) * 1.3); }
+.word.more { background: var(--tint); border-color: var(--tint-line); }
+.word.more::after {
+  content: "›"; position: absolute; right: 10px; bottom: 2px;
+  font-family: var(--ui); font-size: calc(var(--en-size, 13px) * 2); line-height: 1; color: var(--muted);
+}
+.word.hit .en, .word:hover .en, .word.hit::after, .word:hover::after { color: inherit; }
 .word.hit { background: var(--mark); border-color: var(--mark); color: var(--on-mark); }
 .word.blank { visibility: hidden; }
 
@@ -147,14 +177,18 @@ button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
 #pageLabel { flex: 1; min-width: 0; text-align: center; color: var(--muted); font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
 
 @media (max-width: 520px) {
-  .ctl { padding: 0 12px; font-size: 17px; }
+  .speak { min-width: 64px; font-size: 17px; }
+  #sizeBtn { display: none; }
+  .bar { gap: 6px; }
+  .ctl { padding: 0 4px; font-size: 14px; flex: 1 1 0; min-width: 0; white-space: nowrap; }
+  .ctl small { font-size: 10px; }
   #zyBtn { font-size: 19px; }
   .say { padding-left: 14px; }
   .say-actions button { min-width: 72px; font-size: 16px; }
   .key { font-size: 22px; min-height: 42px; }
   .keys { grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 5px; }
   .zy-hint { font-size: 13px; }
-  #pageLabel { visibility: hidden; }
+  #pageLabel { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
@@ -163,10 +197,14 @@ button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
 
 <div class="app">
   <header class="say">
-    <div id="sentence" aria-live="polite"></div>
+    <button type="button" class="speak" id="speakBtn">說出來<small>Speak</small></button>
+    <div class="say-text">
+      <div id="sentence" aria-live="polite"></div>
+      <div id="gloss" lang="en"></div>
+    </div>
     <div class="say-actions">
-      <button type="button" id="backBtn">⌫ 退回</button>
-      <button type="button" id="clearBtn">清除</button>
+      <button type="button" id="backBtn">⌫ 退回<small>Undo</small></button>
+      <button type="button" id="clearBtn">清除<small>Clear</small></button>
     </div>
   </header>
 
@@ -183,11 +221,14 @@ button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
   </section>
 
   <nav class="bar">
-    <button type="button" class="ctl" id="zyBtn" aria-pressed="false">ㄅㄆㄇ</button>
-    <button type="button" class="ctl" id="sizeBtn" aria-label="字的大小">字 中</button>
+    <button type="button" class="ctl" id="homeBtn">主頁<small>Home</small></button>
+    <button type="button" class="ctl" id="upBtn">返回<small>Back</small></button>
+    <button type="button" class="ctl" id="zyBtn" aria-pressed="false">ㄅㄆㄇ<small>Sounds</small></button>
+    <button type="button" class="ctl" id="sizeBtn" aria-label="字的大小">字 中<small>Size</small></button>
     <div id="pageLabel"></div>
+    <button type="button" class="ctl" id="muteBtn">聲音 開<small>Sound on</small></button>
     <button type="button" class="ctl" id="prevBtn" aria-label="上一頁">◀</button>
-    <button type="button" class="ctl" id="nextBtn">更多 ▶</button>
+    <button type="button" class="ctl" id="nextBtn">更多 ▶<small>More</small></button>
   </nav>
 </div>
 
@@ -3465,24 +3506,543 @@ const MEDIALS = "ㄧㄨㄩ".split("");
 const FINALS = "ㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ".split("");
 const matches = (w, zy) => !zy || (KEYS[w] || []).some(k => k.startsWith(zy));
 
+/* ---------- English for the helper ----------
+   One line per group, entries split by ;  Shown small in each tile's top right corner. */
+const EN_RAW = `
+我=I / me;你=you;他=he;她=she;我們=we;你們=you all;大家=everyone;自己=myself;別人=others;我的=my;你的=your;他們=they
+奶奶=Grandma;舒翔=Shu-Hsiang;舒博=Shu-Po;淑敏=Shu-Min;淑婷=Shu-Ting;瑞芳=Jui-Fang;喬琪=Chiao-Chi;Dino=Dino;淑娞=Shu-Nei;醫生=doctor;護理師=nurse;看護=caregiver;家人=family;朋友=friend;爸爸=dad;媽媽=mom;兒子=son;女兒=daughter;孫子=grandson;孫女=granddaughter;太太=wife;老婆=wife;哥哥=older brother;姊姊=older sister;弟弟=younger brother;妹妹=younger sister;媳婦=daughter-in-law;女婿=son-in-law;親戚=relatives;鄰居=neighbor;小孩=child;主治醫生=attending doctor;復健師=therapist;社工=social worker;牧師=pastor;法師=monk;藥師=pharmacist;營養師=dietitian;呼吸治療師=respiratory therapist;志工=volunteer;隔壁床=next bed
+想要=want;要=want / need;需要=need;想=want to / think;可以=can / may;會=will / can;能=able to;喜歡=like;打算=plan to;應該=should;希望=hope;試試看=try it
+不要=don't want;不=not;沒有=don't have;不用=no need;不行=not OK;不想=don't want to;不能=can't;不會=won't;不好=not good;不對=wrong;不夠=not enough;不痛=no pain;沒=not;別=don't
+好=good / OK;是=yes / is;不是=no / isn't;對=right;好的=OK;謝謝=thank you;對不起=sorry;沒關係=it's OK;沒事=I'm fine;知道=know;不知道=don't know;還好=not bad;好多了=much better;辛苦了=thanks for your work;加油=keep going;放心=don't worry;別擔心=don't worry;早安=good morning;晚安=good night;再見=goodbye;好啊=sure;好吧=fine;對啊=yes, right;沒錯=correct;真的=really;真的嗎=really?;是嗎=is that so?;不客氣=you're welcome;拜託=please;麻煩你=please help;請=please;等等=wait;算了=forget it;隨便=whatever;都可以=either is fine;懂=understand;聽不懂=don't understand;聽不到=can't hear;看不到=can't see;看不清楚=can't see clearly;你好=hello;吃飽了嗎=have you eaten?;慢走=take care;小心=careful;保重=take care;恭喜=congratulations;生日快樂=happy birthday;新年快樂=happy new year
+喝=drink;吃=eat;睡覺=sleep;休息=rest;上廁所=toilet;尿尿=pee;大便=poop;翻身=turn over;坐起來=sit up;躺下=lie down;回家=go home;出去=go out;看=look / watch;見=see;叫=call;打電話=phone call;洗澡=bath;擦臉=wipe face;擦身體=sponge bath;刷牙=brush teeth;漱口=rinse mouth;換尿布=change diaper;抽痰=suction;按摩=massage;抓癢=scratch;聽=listen;說=say;拿=get / hold;給=give;拿掉=take off;蓋=cover;開=open / on;關=close / off;調高=turn up;調低=turn down;戴=wear;動=move;碰=touch;走=walk / leave;來=come;去=go;等=wait;幫我=help me;陪=stay with;打針=injection;記得=remember;覺得=feel / think;擔心=worry;怕=afraid;愛=love;換=change;穿=put on;脫=take off;起來=get up;起床=get up;下床=get out of bed;站=stand;走路=walk;散步=stroll;推=push;扶=support me;抱=hug;拉=pull;放=put;找=look for;買=buy;帶=bring;送=send;寫字=write;讀=read;念=read aloud;唱歌=sing;祈禱=pray;拜拜=worship;問=ask;告訴=tell;呼吸=breathe;說話=talk;睡=sleep;醒=awake;作夢=dream;做=do;用=use;忘記=forget;想起來=remember;相信=believe;簽名=sign;付錢=pay;洗頭=wash hair;洗手=wash hands;剪指甲=cut nails;剪頭髮=haircut;刮鬍子=shave;梳頭=comb hair;換衣服=change clothes;換床單=change sheets;擦嘴=wipe mouth;吐=vomit / spit;吐痰=spit phlegm;咳嗽=cough;擤鼻涕=blow nose;吞=swallow;咬=bite;開刀=surgery;檢查=check-up;量血壓=blood pressure;復健=rehab;出院=discharge;住院=stay in hospital;換藥=change dressing;打開=open;關掉=turn off;轉台=change channel;停=stop;留下來=stay;牽手=hold hands;摸=touch;拍背=pat back;抬高=raise;放低=lower;搖高=raise bed;搖低=lower bed;側躺=lie on side;平躺=lie flat;轉過去=turn away;回去=go back;回來=come back;進來=come in;出來=come out;過來=come here;抽血=blood draw;驗血=blood test;驗尿=urine test;照X光=X-ray;打點滴=IV drip;換點滴=change IV;量體溫=temperature;量血糖=blood sugar;吃藥=take medicine;打止痛針=pain shot;拔管=remove tube;插管=intubate;灌食=tube feeding;洗腎=dialysis;拆線=remove stitches;掛號=register;轉院=transfer;轉病房=change ward;查房=doctor's rounds;探病=visit;手術=surgery;麻醉=anesthesia;超音波=ultrasound;心電圖=ECG;斷層掃描=CT scan;核磁共振=MRI;鬆開=loosen;綁=tie;做禮拜=church service
+痛=pain;很痛=very painful;不舒服=uncomfortable;舒服=comfortable;冷=cold;熱=hot;口渴=thirsty;餓=hungry;飽=full;累=tired;想睡=sleepy;睡不著=can't sleep;癢=itchy;麻=numb;痠=sore;喘=short of breath;呼吸困難=hard to breathe;頭暈=dizzy;想吐=nauseous;悶=stuffy;無聊=bored;害怕=scared;開心=happy;難過=sad;生氣=angry;吵=noisy;濕=wet;沒力氣=weak;好痛=it hurts;刺痛=sharp pain;頭痛=headache;肚子痛=stomachache;胃痛=stomach pain;脹=bloated;腫=swollen;發燒=fever;發冷=chills;流汗=sweating;便秘=constipated;拉肚子=diarrhea;噁心=nausea;心悸=palpitations;胸悶=chest tight;抽筋=cramp;沒感覺=no feeling;乾=dry;口乾=dry mouth;想家=homesick;孤單=lonely;煩=annoyed;緊張=nervous;高興=glad;想哭=want to cry;哭=cry;笑=laugh;辛苦=hard;痛苦=suffering;受不了=can't stand it;忍不住=can't hold it;好一點=a bit better;有精神=energetic;沒精神=no energy;臭=smelly;亮=bright;暗=dark;硬=hard;軟=soft;緊=tight;鬆=loose;重=heavy;大聲=loud;小聲=quiet;燙=too hot;鹹=salty;甜=sweet;淡=bland;好吃=tasty;難吃=tastes bad;打嗝=hiccup;流血=bleeding;瘀青=bruise;發炎=inflamed;過敏=allergy;尿不出來=can't pee;大不出來=can't poop;吞不下去=can't swallow;咳不出來=can't cough up;睡不好=sleep badly;做惡夢=nightmare;響=ringing;正常=normal;高=high;低=low
+很=very;有點=a little;一點=a bit;太=too;非常=extremely;一直=keeps;還=still;再=again;也=also;都=all;已經=already;先=first;快點=hurry;慢慢=slowly;一下=a moment;一起=together;一口=a sip / bite;比較=more;更=even more;最=most;好像=seems;可能=maybe;馬上=right away;趕快=quickly;再一次=once more;多一點=more;少一點=less;全部=all;只=only;就=just;才=only then;又=again;還是=still / or;一定=surely;常常=often;有時候=sometimes;一個人=alone
+頭=head;眼睛=eyes;耳朵=ears;鼻子=nose;嘴巴=mouth;牙齒=teeth;喉嚨=throat;脖子=neck;肩膀=shoulder;手=hand / arm;背=back;胸口=chest;肚子=belly;腰=lower back;屁股=bottom;腳=foot / leg;腿=leg;膝蓋=knee;全身=whole body;傷口=wound;臉=face;頭髮=hair;額頭=forehead;嘴唇=lips;舌頭=tongue;下巴=chin;手臂=arm;手指=finger;指甲=nail;心臟=heart;肺=lungs;胃=stomach;尾椎=tailbone;大腿=thigh;小腿=calf;腳底=sole;腳趾頭=toe;皮膚=skin;骨頭=bone;關節=joint;痰=phlegm;鼻涕=snot;口水=saliva;汗=sweat;褥瘡=bedsore
+這裡=here;那裡=there;左邊=left;右邊=right;上面=above;下面=below;家=home;醫院=hospital;外面=outside;廁所=toilet;房間=room;床=bed;樓下=downstairs;樓上=upstairs;旁邊=beside;前面=front;後面=behind;裡面=inside;中間=middle;對面=opposite;公園=park;廟=temple;教會=church;市場=market;老家=hometown;鄉下=countryside;病房=ward;加護病房=ICU;護理站=nurses' station;急診=ER;開刀房=operating room;檢查室=exam room;藥局=pharmacy
+水=water;溫水=warm water;冰水=cold water;咖啡=coffee;茶=tea;牛奶=milk;果汁=juice;湯=soup;熱水=hot water;開水=boiled water;豆漿=soy milk;米漿=rice milk;奶茶=milk tea;烏龍茶=oolong tea;運動飲料=sports drink;養樂多=Yakult;雞湯=chicken soup;安素=Ensure;酒=alcohol;啤酒=beer;冰的=cold one;熱的=hot one;吸管=straw
+飯=rice / meal;粥=porridge;稀飯=rice porridge;麵=noodles;麵包=bread;水果=fruit;東西=things;點心=snack;藥=medicine;止痛藥=painkiller;早餐=breakfast;午餐=lunch;晚餐=dinner;便當=lunch box;饅頭=steamed bun;包子=stuffed bun;蛋=egg;豆腐=tofu;魚=fish;肉=meat;青菜=vegetables;地瓜=sweet potato;布丁=pudding;蛋糕=cake;餅乾=cookies;冰淇淋=ice cream;糖果=candy;香蕉=banana;蘋果=apple;西瓜=watermelon;木瓜=papaya;橘子=tangerine;芭樂=guava;鳳梨=pineapple;麥片=oatmeal;營養品=supplement;牛肉麵=beef noodles;滷肉飯=braised pork rice;水餃=dumplings;米粉=rice noodles;安眠藥=sleeping pill;軟便劑=stool softener;藥膏=ointment;退燒藥=fever medicine;止吐藥=anti-nausea;抗生素=antibiotic;胃藥=stomach medicine
+棉被=blanket;枕頭=pillow;毛巾=towel;衣服=clothes;眼鏡=glasses;假牙=dentures;手機=phone;電視=TV;遙控器=remote;燈=light;冷氣=AC;電扇=fan;窗戶=window;窗簾=curtain;輪椅=wheelchair;尿布=diaper;尿壺=urinal;衛生紙=tissues;音樂=music;報紙=newspaper;收音機=radio;照片=photo;鼻胃管=feeding tube;管子=tube;點滴=IV;氧氣=oxygen;口罩=mask;襪子=socks;錢=money;胃口=appetite;床單=bedsheet;毯子=throw blanket;外套=jacket;帽子=hat;拖鞋=slippers;鞋子=shoes;褲子=pants;杯子=cup;湯匙=spoon;筷子=chopsticks;碗=bowl;紙=paper;筆=pen;書=book;時鐘=clock;手錶=watch;錢包=wallet;乳液=lotion;梳子=comb;牙刷=toothbrush;鏡子=mirror;暖暖包=hand warmer;冰枕=ice pack;呼叫鈴=call button;助行器=walker;拐杖=cane;便盆=bedpan;尿管=catheter;血壓=blood pressure;血糖=blood sugar;報告=results;新聞=news;棒球=baseball;歌仔戲=Taiwanese opera;布袋戲=puppet show;聖經=Bible;平板=tablet;充電器=charger;姿勢=position;名字=name;上帝=God;人=person;針=needle;針頭=needle;紗布=gauze;繃帶=bandage;尿袋=urine bag;約束帶=restraints;床欄=bed rail;監視器=monitor;機器=machine;健保卡=health card;病歷=medical record;體溫=temperature;心跳=heart rate;血氧=oxygen level
+現在=now;等一下=wait / later;今天=today;明天=tomorrow;昨天=yesterday;早上=morning;中午=noon;晚上=evening;剛剛=just now;每天=every day;什麼時候=when;幾點=what time;多久=how long;後天=day after tomorrow;下午=afternoon;半夜=midnight;以後=later on;以前=before;很久=a long time;禮拜天=Sunday;週末=weekend;過年=New Year;生日=birthday;上次=last time;下次=next time;最近=lately
+什麼=what;誰=who;哪裡=where;為什麼=why;怎麼了=what's wrong?;怎麼辦=what to do?;多少=how much;怎麼=how;幾=how many;哪個=which;好不好=OK?;可不可以=can I?;有沒有=is there?;要不要=do you want?;對不對=right?;是不是=is it?;什麼事=what is it?
+嗎=(question);了=(done);呢=(and?);吧=(let's);的=('s / of);和=and;跟=with;在=at / is in;這個=this;那個=that;有=have / there is;啊=ah;喔=oh;嗯=mm;把=(take);被=(by);從=from;到=to;因為=because;所以=so;可是=but;但是=but;如果=if;然後=then;還有=also;或是=or;那=then / that;這樣=like this;一樣=same
+小時=hour;個月=months;歲=years old;鐘=o'clock;一=one;二=two;兩=two;三=three;四=four;五=five;六=six;七=seven;八=eight;九=nine;十=ten;點=o'clock / dot;分=minute;個=(counter);天=day;次=times;半=half
+這=this;下=down / next;比=than;抓=grab / scratch;擦=wipe;按=press;掉=fall / off;怎麼樣=how is it?;冰=ice / cold;切=cut;尿=urine;得=(so that);暈=dizzy;很多=a lot;越來越=more and more;那麼=so;髒=dirty;充電=charge;電=power;聲音=sound;安靜=quiet;輕=gentle;慢=slow;用力=hard;小力=gently;大力=strongly;這邊=this side;那邊=that side;身體=body;照顧=take care of;讓=let;不好意思=excuse me;意思=meaning;回=return;坐=sit;曬太陽=sunbathe;幾號=what date;禮拜幾=what day;住=live;病=illness;生=born / raw;快=fast;完=finished;滿=full;問題=problem;過=pass;苦=bitter;大顆=big (pill);花=flower;夠=enough;努力=try hard;為=for;感謝=grateful;保佑=bless;話=words;一件事=one thing;寫=write;開車=drive;路上=on the way;時候=time;哪=which;流=flow;打=hit / call
+們=(plural);她們=they (women);他的=his;她的=her;這些=these;那些=those;其他=other;多=many;少=few;久=long;事=matter;樣=kind;裡=inside;邊=side;辦=handle;錯=wrong;啦=(!);嘛=(obviously);囉=(OK then);欸=hey;著=(-ing);躺=lie down;怎樣=how;幹嘛=why / what for;當然=of course;差不多=about;清楚=clear;而且=and also;不過=but;雖然=although;不然=otherwise;只要=as long as;前天=day before yesterday;剛才=just now;待會=in a while;晚=late;早=early;今年=this year;去年=last year;禮拜=week;上禮拜=last week;白天=daytime;平常=usually;每次=every time;整天=all day;家裡=at home;床上=on the bed;地上=on the floor;桌子=table;抽屜=drawer;包包=bag;附近=nearby;櫃子=cabinet;門口=doorway;蠻=quite;真=really;特別=special;總是=always;偶爾=sometimes;這麼=so;完全=completely;稍微=slightly
+悶痛=dull pain;抽痛=throbbing;脹痛=swelling pain;痠痛=aching;絞痛=cramping pain;一陣一陣=comes and goes;怪怪的=feels strange;地方=place;壓=press;護士=nurse;值班=on duty;血=blood;漏=leaking;回血=blood in IV;卡住=stuck;化膿=pus;紅=red;破皮=broken skin;水泡=blister;氣墊床=air mattress;滑下來=slid down;往上=upward;往下=downward;墊=cushion;解開=untie;拔=pull out;亂=messy;手套=gloves;打呼=snoring;聊天=chat;刺眼=too bright;耳塞=earplugs;眼罩=eye mask;整晚=all night;吵醒=woken by noise;叫醒=wake me;空腹=empty stomach;禁食=no food;結果=result;飯前=before meals;飯後=after meals;副作用=side effects;發抖=shivering;吸=suck / inhale;氣=air;大=big;小=small;解釋=explain;病情=condition;實話=the truth;嚴重=serious;注意=careful;普通病房=regular ward;伸直=straighten;彎=bend;動不了=can't move;抬不起來=can't lift;放屁=fart;耳鳴=ringing ears;量=measure;走廊=hallway;門=door;夜燈=night light;面罩=mask;呼吸器=ventilator;往=toward;轉=turn
+咬不動=too hard to chew;涼=cool;碎=chopped;味道=taste;糖=sugar;加=add;急=urgent;馬桶=toilet;濕紙巾=wet wipes;洗=wash;鬍子=beard;刮鬍刀=razor;指甲刀=nail clipper;剪=cut;短=short;長=long;吹=blow;內褲=underwear;睡衣=pajamas;毛衣=sweater;厚=thick;薄=thin;溫度=temperature;風=wind;上=up / on;台=channel;節目=show;連續劇=TV drama;台語=Taiwanese;視訊=video call;接=answer;電話=phone;訊息=message;老花眼鏡=reading glasses;助聽器=hearing aid;電池=battery;聽不清楚=can't hear clearly;月=month;時間=time;上班=go to work;下班=off work;鑰匙=keys;存摺=bankbook;印章=seal stamp;鎖=lock;嗆到=choked;餵=feed;菜=dish;好喝=tastes good;難喝=tastes bad;煮=cook;杯=cup;條=(counter);沖水=flush;牙膏=toothpaste;乾淨=clean;電梯=elevator;透氣=fresh air;詩歌=hymn;歌=song;耳機=earphones;件=(counter);字=word;剝=peel;冰箱=fridge;滑=slippery;天氣=weather;下雨=rain;度=degrees;遠=far;近=near
+禱告=pray;阿們=Amen;耶穌=Jesus;主=Lord;天父=Father;聖詩=hymn;讚美=praise;祝福=bless;天堂=heaven;弟兄=brothers;姊妹=sisters;牧師娘=pastor's wife;唱=sing;脾氣=temper;原諒=forgive;負擔=burden;麻煩=trouble;沒用=useless;死=die;遺憾=regret;滿足=content;這輩子=this life;準備=prepare;繳費=pay bill;早點=earlier;報平安=let us know you're safe;好久不見=long time no see;驕傲=proud;一家人=one family;老=old;工作=work;上學=school;考試=exam;忙=busy;瘦=thin;看起來=looks;長大=grow up;棒=great;乖=good kid;孩子=child;吵架=argue;和好=make up;互相=each other;孝順=devoted;夢到=dreamed of;年輕=young;小時候=childhood;結婚=marry;畢業=graduate;健康=health;平安=peace;幸福=happiness;快樂=happy;順利=smoothly;一切=everything
+您=you (polite);它=it;咱們=we;人家=others;有人=someone;沒人=no one;每個人=everyone;大人=adult;老人=old person;老人家=elder;男生=man;女生=woman;男人=man;女人=woman;先生=Mr. / husband;小姐=Miss;阿姨=auntie;叔叔=uncle;伯伯=uncle;阿伯=uncle;阿公=grandpa;阿嬤=grandma;爺爺=grandpa;外公=grandpa (mom's);外婆=grandma (mom's);外孫=grandchild;姪子=nephew;舅舅=uncle (mom's);姑姑=aunt (dad's);嬸嬸=aunt;伯母=aunt;表哥=cousin;兄弟=brothers;同學=classmate;同事=coworker;老朋友=old friend;老師=teacher;學生=student;老闆=boss;客人=guest;警察=police;長輩=elders;老伴=spouse;長老=church elder;感恩=grateful;主日=Sunday service;團契=fellowship;聖誕節=Christmas
+台灣=Taiwan;台北=Taipei;新北=New Taipei;台中=Taichung;台南=Tainan;高雄=Kaohsiung;桃園=Taoyuan;新竹=Hsinchu;基隆=Keelung;宜蘭=Yilan;花蓮=Hualien;台東=Taitung;屏東=Pingtung;嘉義=Chiayi;彰化=Changhua;雲林=Yunlin;南投=Nantou;苗栗=Miaoli;金門=Kinmen;中國=China;大陸=mainland;美國=USA;日本=Japan;菜市場=market;夜市=night market;超市=supermarket;便利商店=convenience store;銀行=bank;郵局=post office;學校=school;公司=company;餐廳=restaurant;車站=station;火車站=train station;公車站=bus stop;捷運站=MRT station;機場=airport;加油站=gas station;診所=clinic;藥房=drugstore;廚房=kitchen;客廳=living room;陽台=balcony;浴室=bathroom;院子=yard;巷子=alley;馬路=road;樓梯=stairs;菜園=vegetable garden;田=field;山上=mountains;海邊=seaside;河邊=riverside;理髮店=barber;早餐店=breakfast shop;麵店=noodle shop;小吃=street food;隔壁=next door;地址=address
+車=car;汽車=car;機車=scooter;腳踏車=bicycle;公車=bus;捷運=MRT;火車=train;高鐵=high-speed rail;計程車=taxi;飛機=plane;船=boat;坐車=ride;騎車=ride (scooter);上車=get in;下車=get out;塞車=traffic jam;搭=take (ride);騎=ride
+年=year;日=day;號=date / number;週=week;星期=week;明年=next year;上午=morning;今晚=tonight;晚點=later;之前=before;之後=after;這次=this time;這禮拜=this week;下禮拜=next week;上個月=last month;下個月=next month;從前=long ago;那時候=back then;春天=spring;夏天=summer;秋天=autumn;冬天=winter;中秋節=Moon Festival;端午節=Dragon Boat Festival;清明節=Tomb Sweeping Day;母親節=Mother's Day;父親節=Father's Day;除夕=New Year's Eve
+百=hundred;千=thousand;萬=ten thousand;零=zero;塊=dollar;元=dollar;第一=first;第二=second;一半=half;一些=some;樓=floor;張=(counter);本=(counter);包=pack;盒=box;瓶=bottle;隻=(counter);位=(counter);種=kind;號碼=number
+雨=rain;雲=cloud;太陽=sun;颱風=typhoon;地震=earthquake;雨傘=umbrella;傘=umbrella
+米=rice;雞=chicken;豬=pig;牛=cow;雞肉=chicken;豬肉=pork;牛肉=beef;白飯=white rice;炒飯=fried rice;麵線=thin noodles;肉圓=ba-wan;粽子=rice dumpling;湯圓=rice balls;月餅=mooncake;鹽=salt;醬油=soy sauce;油=oil;辣=spicy;酸=sour;香=fragrant;新鮮=fresh;高麗菜=cabbage;番茄=tomato;玉米=corn;花生=peanuts;紅豆=red beans;芋頭=taro;南瓜=pumpkin;蘿蔔=radish;香菇=mushroom;葡萄=grapes;芒果=mango;柳丁=orange;龍眼=longan;水梨=pear;綠茶=green tea;紅茶=black tea;可樂=cola;冰塊=ice;豆花=tofu pudding;油條=fried dough;蛋餅=egg crepe;飯糰=rice roll;三明治=sandwich;火鍋=hot pot;魚丸=fish balls;臭豆腐=stinky tofu;排骨=pork chop;雞腿=chicken leg;豬腳=pork knuckle;烤肉=BBQ;泡麵=instant noodles;零食=snacks;宵夜=late snack;炒=stir-fry;煎=pan-fry;烤=roast;茶葉=tea leaves;雞蛋=egg;海鮮=seafood
+下棋=play chess;象棋=Chinese chess;釣魚=fishing;看報紙=read paper;泡茶=make tea;喝茶=drink tea;爬山=hiking;太極拳=tai chi;運動=exercise;種花=gardening;種菜=grow vegetables;澆水=water plants;書法=calligraphy;毛筆=brush pen;麻將=mahjong;打牌=play cards;旅行=travel;旅遊=trip;出國=go abroad;照相=take photos;拍照=take photos;游泳=swim;讀書=study;打球=play ball;比賽=game;中華隊=Team Taiwan;電影=movie
+養=raise (pet);狗=dog;貓=cat;鳥=bird;蚊子=mosquito;房子=house;椅子=chair;沙發=sofa;洗衣機=washer;電腦=computer;袋子=bag;箱子=box;剪刀=scissors;雜誌=magazine;信=letter;卡片=card;紅包=red envelope;禮物=gift;身分證=ID card;退休金=pension;薪水=salary;保險=insurance;信用卡=credit card;現金=cash;零錢=coins;水壺=water bottle;茶杯=teacup;刀=knife;垃圾=trash;垃圾桶=trash can;皮鞋=leather shoes;運動鞋=sneakers;長褲=long pants;短褲=shorts;鞋=shoes;票=ticket;路=road;店=shop
+故事=story;消息=news;事情=matter;辦法=way;方法=method;機會=chance;生活=life;心情=mood;年紀=age;生意=business;國家=country;政府=government;總統=president;政治=politics;中文=Chinese;國語=Mandarin;英文=English;日文=Japanese;意見=opinion;想法=idea;原因=reason;習慣=habit;運氣=luck;福氣=blessing;命=fate;夢=dream;心=heart;力氣=strength;精神=energy;家事=housework;顏色=color
+前=front;後=back;左=left;右=right;外=outside;東=east;西=west;南=south;北=north;男=male;女=female;國=country;山=mountain;海=sea;樹=tree;石頭=stone
+跑=run;跳=jump;玩=play;賣=sell;借=borrow;教=teach;學=learn;記=remember;忘=forget;猜=guess;選=choose;試=try;改=change;修=fix;掃=sweep;收=receive;掛=hang;貼=stick;搬=move;搖=shake;敲=knock;抬=lift;畫=draw;算=count;數=count;聞=smell;喊=shout;罵=scold;丟=throw;撿=pick up;壞=broken;講=speak;談=talk;傳=pass;澆=water;拍=pat;爬=climb;游=swim;釣=fish;弄=do;刷=brush;倒=pour;裝=fill;減=reduce;留=keep;指=point;靠=lean;寄=mail;付=pay;該=should;敢=dare;像=like;向=toward
+點頭=nod;搖頭=shake head;打掃=clean;洗碗=wash dishes;洗衣服=laundry;煮飯=cook;做菜=cook;買菜=buy groceries;買東西=shopping;上課=class;放學=after school;退休=retire;出門=go out;出發=set off;搬家=move house;開門=open door;關門=close door;坐下=sit down;站起來=stand up;跌倒=fall;摔倒=fall;受傷=hurt;生病=sick;感冒=cold (flu);看病=see a doctor;看醫生=see a doctor;拿藥=get medicine;講話=talk;商量=discuss;決定=decide;開始=start;結束=end;繼續=continue;幫忙=help;見面=meet;認識=know (person);認得=recognize;介紹=introduce;歡迎=welcome;參加=join;修理=repair;丟掉=throw away;找到=found;找不到=can't find;看到=saw;聽到=heard;想到=thought of;遇到=ran into;回答=answer;打招呼=greet;抽菸=smoke;喝酒=drink alcohol;戒菸=quit smoking;道歉=apologize;答應=promise;同意=agree;選舉=election;投票=vote;花錢=spend;存錢=save money;收到=received;明白=understand;了解=understand;以為=thought;感覺=feeling;願意=willing;還錢=repay;重新=again;洗臉=wash face;洗腳=wash feet;喝湯=have soup;吃飯=eat a meal;看書=read;寫信=write a letter;打電動=video games;睡午覺=nap;午睡=nap
+新=new;舊=old;胖=fat;美=beautiful;漂亮=pretty;帥=handsome;可愛=cute;醜=ugly;貴=expensive;便宜=cheap;假=fake;難=hard;容易=easy;簡單=simple;方便=convenient;閒=free;有空=free time;沒空=busy;安全=safe;危險=dangerous;重要=important;厲害=amazing;聰明=smart;笨=silly;好看=nice-looking;難看=ugly;好聽=sounds nice;好玩=fun;有趣=interesting;好笑=funny;奇怪=strange;普通=ordinary;一般=normal;熱鬧=lively;輕鬆=relaxed;熟=ripe / cooked;圓=round;深=deep;滿意=satisfied;失望=disappointed;感動=moved;傷心=heartbroken;後悔=regret;可惜=too bad;可憐=poor thing;丟臉=embarrassing;有錢=rich;客氣=polite;認真=serious;壞了=broken;很好=very good;很棒=great;讚=awesome;不錯=not bad;白=white;黑=black;黃=yellow;綠=green;藍=blue;老了=got old
+些=some;每=every;另外=another;別的=other;有些=some;很少=rarely;不少=quite a few;大概=probably;其實=actually;本來=originally;原來=so that's why;終於=finally;突然=suddenly;剛好=just right;正在=in the middle of;曾經=once;永遠=forever;通常=usually;到底=after all;難怪=no wonder;幸好=luckily;好險=close call;還沒=not yet;還在=still here;只是=only;除了=except;就是=exactly;哪些=which ones;都是=all are;都有=all have;都沒有=none;好久=a long time;沒問題=no problem;沒辦法=no way;不一定=not sure;對了=by the way;好啦=OK OK;好了=done;再說=we'll see;請坐=please sit;請進=come in;喂=hello (phone);呀=(ah);哇=wow
+糖尿病=diabetes;高血壓=high blood pressure;中風=stroke;看診=see a doctor;回診=follow-up;老毛病=old problem;樂=joy;行=OK;還要=want more;還是要=still want;長得=looks;好幾=several;幾個=how many;幾歲=how old;幾天=how many days;多大=how big / old;多遠=how far;要多久=how long
+`;
+
+/* ---------- Topic tree (the start screen) ----------
+   Each line is 中文|English. Two spaces of indent per level. A line with children opens a new screen;
+   a line without children is said out loud and added to the sentence. |board opens the word board. */
+const TOPICS_RAW = `
+痛|Pain
+  頭痛|Headache
+  胸口痛|Chest pain
+  肚子痛|Stomachache
+  背痛|Back pain
+  腳痛|Leg pain
+  手痛|Arm pain
+  喉嚨痛|Sore throat
+  傷口痛|Wound hurts
+  屁股痛|Bottom hurts
+  有一點痛|A little pain
+  很痛|Very painful
+  痛得受不了|Unbearable pain
+  一直痛|Constant pain
+  一陣一陣痛|Comes and goes
+  刺痛|Sharp pain
+  要止痛藥|Need painkiller
+  比較不痛了|Hurts less now
+  不痛了|No more pain
+不舒服|Uncomfortable
+  冷|Cold
+  熱|Hot
+  癢|Itchy
+  喘|Short of breath
+  想吐|Nauseous
+  頭暈|Dizzy
+  麻|Numb
+  悶|Stuffy
+  抽筋|Cramp
+  口乾|Dry mouth
+  咳嗽|Cough
+  有痰|Phlegm
+  發燒|Feverish
+  流汗|Sweating
+  腫|Swollen
+  沒力氣|Weak
+  怪怪的|Feels strange
+  心悸|Heart racing
+喝|Drink
+  溫水|Warm water
+  冰水|Cold water
+  熱水|Hot water
+  茶|Tea
+  咖啡|Coffee
+  牛奶|Milk
+  豆漿|Soy milk
+  果汁|Juice
+  運動飲料|Sports drink
+  口渴|I'm thirsty
+  一小口|Just a sip
+  吸管|Straw
+  米漿|Rice milk
+  奶茶|Milk tea
+  養樂多|Yakult
+  烏龍茶|Oolong tea
+  安素|Ensure
+  喝不下|Can't drink
+吃|Food
+  吃飯|About eating
+    我餓了|I'm hungry
+    我不餓|Not hungry
+    吃不下|Can't eat
+    吃飽了|I'm full
+    想吃軟的|Want soft food
+    想吃清淡的|Want plain food
+    太鹹|Too salty
+    太燙|Too hot
+    咬不動|Too hard to chew
+  麵|Noodles
+    牛肉麵|Beef noodles
+    陽春麵|Plain noodles
+    餛飩麵|Wonton noodles
+    炸醬麵|Zhajiang noodles
+    麻醬麵|Sesame noodles
+    米粉|Rice noodles
+    冬粉|Glass noodles
+    麵線|Thin noodles (misua)
+    烏龍麵|Udon
+  飯|Rice
+    白飯|White rice
+    滷肉飯|Braised pork rice
+    雞肉飯|Chicken rice
+    炒飯|Fried rice
+    排骨飯|Pork chop rice
+    便當|Lunch box
+    油飯|Sticky rice
+    咖哩飯|Curry rice
+    燴飯|Rice with gravy
+  稀飯|Porridge
+    稀飯|Rice porridge
+    地瓜稀飯|Sweet potato porridge
+    鹹粥|Savory porridge
+    皮蛋瘦肉粥|Century egg porridge
+    魚片粥|Fish porridge
+    麥片|Oatmeal
+    肉鬆|Pork floss
+    醬瓜|Pickled cucumber
+    豆腐乳|Fermented tofu
+  早餐|Breakfast
+    饅頭|Steamed bun
+    包子|Stuffed bun
+    燒餅|Sesame flatbread
+    油條|Fried dough stick
+    蛋餅|Egg crepe
+    飯糰|Rice roll
+    蘿蔔糕|Radish cake
+    荷包蛋|Fried egg
+    水煮蛋|Boiled egg
+  麵包|Bread
+    吐司|Toast
+    三明治|Sandwich
+    菠蘿麵包|Pineapple bun
+    紅豆麵包|Red bean bun
+    奶油麵包|Cream bun
+    蔥麵包|Scallion bun
+    蘇打餅乾|Soda crackers
+    蛋糕|Cake
+    餅乾|Cookies
+  水餃小吃|Dumplings & snacks
+    水餃|Dumplings
+    鍋貼|Potstickers
+    小籠包|Soup dumplings
+    餛飩|Wontons
+    肉圓|Ba-wan
+    蚵仔煎|Oyster omelet
+    碗粿|Rice bowl cake
+    粽子|Rice dumpling
+    蔥油餅|Scallion pancake
+  湯|Soup
+    雞湯|Chicken soup
+    排骨湯|Pork rib soup
+    魚湯|Fish soup
+    味噌湯|Miso soup
+    玉米濃湯|Corn soup
+    蛋花湯|Egg drop soup
+    貢丸湯|Meatball soup
+    蘿蔔湯|Radish soup
+    酸辣湯|Hot and sour soup
+  菜和肉|Dishes
+    青菜|Vegetables
+    炒蛋|Scrambled eggs
+    蒸蛋|Steamed egg
+    豆腐|Tofu
+    魚|Fish
+    雞肉|Chicken
+    豬肉|Pork
+    牛肉|Beef
+    蝦子|Shrimp
+  水果|Fruit
+    香蕉|Banana
+    蘋果|Apple
+    木瓜|Papaya
+    西瓜|Watermelon
+    芭樂|Guava
+    橘子|Tangerine
+    葡萄|Grapes
+    芒果|Mango
+    鳳梨|Pineapple
+  甜點|Sweets
+    豆花|Tofu pudding
+    布丁|Pudding
+    仙草|Grass jelly
+    紅豆湯|Red bean soup
+    綠豆湯|Mung bean soup
+    湯圓|Sweet rice balls
+    冰淇淋|Ice cream
+    果凍|Jelly
+    巧克力|Chocolate
+廁所|Toilet
+  尿尿|Pee
+  大便|Poop
+  換尿布|Change diaper
+  便盆|Bedpan
+  尿壺|Urinal
+  尿袋滿了|Urine bag full
+  尿不出來|Can't pee
+  便秘|Constipated
+  拉肚子|Diarrhea
+  尿布濕了|Diaper is wet
+  擦屁股|Wipe me
+  放屁|Gas
+身體姿勢|Position
+  坐起來|Sit up
+  躺下|Lie down
+  翻身|Turn over
+  床搖高|Raise the bed
+  床搖低|Lower the bed
+  枕頭|Pillow
+  腳抬高|Raise my legs
+  往上移|Move me up
+  下床|Get out of bed
+  側躺|Lie on side
+  按摩|Massage
+  抓癢|Scratch
+  扶我|Help me up
+  坐輪椅|Wheelchair
+  走一走|Walk a little
+  不要動我|Don't move me
+叫人|Call someone
+  叫護士|Call the nurse
+  叫醫生|Call the doctor
+  叫看護|Call the caregiver
+  奶奶|Grandma
+  舒翔|Shu-Hsiang
+  舒博|Shu-Po
+  淑敏|Shu-Min
+  淑婷|Shu-Ting
+  瑞芳|Jui-Fang
+  喬琪|Chiao-Chi
+  Dino|Dino
+  淑娞|Shu-Nei
+  牧師|Pastor
+  打電話|Phone call
+  視訊|Video call
+東西|Things I need
+  眼鏡|Glasses
+  手機|Phone
+  棉被|Blanket
+  衛生紙|Tissues
+  假牙|Dentures
+  遙控器|Remote
+  助聽器|Hearing aid
+  毛巾|Towel
+  衣服|Clothes
+  襪子|Socks
+  拖鞋|Slippers
+  錢包|Wallet
+  報紙|Newspaper
+  收音機|Radio
+  時鐘|Clock
+  紙筆|Pen and paper
+  外套|Jacket
+  充電器|Charger
+回答|Quick answers
+  是|Yes
+  不是|No
+  好|OK
+  不要|Don't want
+  等一下|Wait
+  不知道|Don't know
+  謝謝|Thank you
+  對|Right
+  不對|Wrong
+  再說一次|Say it again
+  聽不懂|Don't understand
+  沒關係|It's OK
+  可以|Can do
+  不可以|Can't
+  不用了|No need
+  我想想|Let me think
+  沒事|I'm fine
+  對不起|Sorry
+心情|Feelings
+  害怕|Scared
+  無聊|Bored
+  寂寞|Lonely
+  開心|Happy
+  擔心|Worried
+  生氣|Angry
+  難過|Sad
+  煩|Annoyed
+  累|Tired
+  想家|Homesick
+  放心|Relieved
+  好多了|Feeling better
+  不好|Not good
+  想哭|Want to cry
+  謝謝你們|Thank you all
+  對不起|Sorry
+  我愛你們|I love you all
+  不要擔心|Don't worry
+家人|Family
+  我想你|I miss you
+  誰會來|Who is coming?
+  什麼時候來|When will you come?
+  吃飽了嗎|Have you eaten?
+  回去休息|Go home and rest
+  路上小心|Be safe on the way
+  不要擔心|Don't worry
+  我愛你|I love you
+  謝謝你|Thank you
+  奶奶好嗎|Is Grandma OK?
+  孫子|Grandchildren
+  看照片|See photos
+  陪我|Stay with me
+  早點回去|Go back early
+  辛苦了|Thanks for your work
+睡覺|Sleep
+  想睡|Sleepy
+  睡不著|Can't sleep
+  太吵|Too noisy
+  關燈|Lights off
+  開燈|Lights on
+  太亮|Too bright
+  拉窗簾|Close curtains
+  安眠藥|Sleeping pill
+  做惡夢|Bad dream
+  耳塞|Earplugs
+  眼罩|Eye mask
+  叫醒我|Wake me up
+  不要吵我|Don't disturb me
+清潔|Wash up
+  擦臉|Wipe face
+  刷牙|Brush teeth
+  漱口|Rinse mouth
+  洗澡|Bath
+  擦身體|Sponge bath
+  換衣服|Change clothes
+  刮鬍子|Shave
+  洗頭|Wash hair
+  剪指甲|Cut nails
+  擦嘴|Wipe mouth
+  梳頭|Comb hair
+  擦乳液|Lotion
+  護唇膏|Lip balm
+  換床單|Change sheets
+醫療|Medical
+  吃藥|Take medicine
+  止痛藥|Painkiller
+  點滴|IV drip
+  管子不舒服|Tube bothers me
+  抽痰|Suction phlegm
+  量血壓|Blood pressure
+  檢查|Test
+  報告|Results
+  什麼時候出院|When can I go home?
+  打針|Injection
+  氧氣|Oxygen
+  拔管|Remove the tube
+  手綁著|Hands are tied
+  解開|Untie me
+  我的病|My illness
+  問醫生|Ask the doctor
+  開刀|Surgery
+  復健|Rehab
+時間|Time
+  現在|Now
+  今天|Today
+  明天|Tomorrow
+  昨天|Yesterday
+  早上|Morning
+  下午|Afternoon
+  晚上|Evening
+  幾點|What time is it?
+  多久|How long?
+  什麼時候|When?
+  等一下|Later
+  星期幾|What day is it?
+  禮拜天|Sunday
+  很久|A long time
+信仰|Faith
+  禱告|Pray
+  幫我禱告|Pray for me
+  上帝|God
+  耶穌|Jesus
+  教會|Church
+  牧師|Pastor
+  聖經|Bible
+  唱詩歌|Sing hymns
+  感謝主|Thank the Lord
+  阿們|Amen
+  主日|Sunday service
+  弟兄姊妹|Church friends
+  平安|Peace
+娛樂|Entertainment
+  看電視|Watch TV
+  看新聞|Watch news
+  聽音樂|Listen to music
+  聽收音機|Listen to radio
+  看報紙|Read newspaper
+  轉台|Change channel
+  大聲一點|Louder
+  小聲一點|Quieter
+  出去走走|Go outside
+  看照片|See photos
+  聊天|Chat
+  下棋|Play chess
+  看球賽|Watch sports
+  曬太陽|Sit in the sun
+造句|Build a sentence|board
+`;
+
 /* ---------- State ---------- */
-/* joins[i] keeps the earlier forms of word i, so 退回 turns 我的 back into 我 before removing it. */
-const state = { sentence: [], joins: [], page: 0, zy: "", zyOpen: false, size: 1, cleared: null };
+/* mode "topics" shows the topic tree, 3 by 3. mode "words" shows the predicting word board.
+   path is the list of topic screens opened so far. joins[i] keeps the earlier forms of word i,
+   so 退回 turns 我的 back into 我 before removing it. */
+const state = { mode: "topics", path: [], sentence: [], joins: [], page: 0, zy: "", zyOpen: false, size: 1, cleared: null, muted: false };
 try { const s = localStorage.getItem("talkboard-size"); if (s === "0" || s === "1" || s === "2") state.size = +s; } catch (e) {}
+try { state.muted = localStorage.getItem("talkboard-muted") === "1"; } catch (e) {}
 const SIZES = [
   { label: "字 小", w: 140, h: 84 },
   { label: "字 中", w: 180, h: 110 },
   { label: "字 大", w: 250, h: 150 }
 ];
 
+const EN = {};
+for (const line of EN_RAW.trim().split("\n")) for (const part of line.split(";")) {
+  const i = part.indexOf("=");
+  if (i > 0) EN[part.slice(0, i).trim()] = part.slice(i + 1).trim();
+}
+const TREE_EN = {};
+const TREE = (() => {
+  const root = { zh: "", en: "", kind: "", kids: [] }, stack = [{ depth: -1, node: root }];
+  for (const line of TOPICS_RAW.split("\n")) {
+    if (!line.trim()) continue;
+    const depth = Math.floor((line.length - line.trimStart().length) / 2);
+    const [zh, en, kind] = line.trim().split("|");
+    const node = { zh, en: en || "", kind: kind || "", kids: [] };
+    while (stack[stack.length - 1].depth >= depth) stack.pop();
+    stack[stack.length - 1].node.kids.push(node);
+    stack.push({ depth, node });
+    if (en && !TREE_EN[zh]) TREE_EN[zh] = en;
+  }
+  return root;
+})();
+const gloss = w => TREE_EN[w] || EN[w] || "";
+
 const $ = id => document.getElementById(id);
 const board = $("board"), sentenceEl = $("sentence");
 let clearTimer = null;
+const setLabel = (btn, zh, en) => { btn.replaceChildren(zh, Object.assign(document.createElement("small"), { textContent: en })); };
 
+/* ---------- Speech ----------
+   Uses the voice built into the phone or tablet. A Taiwan Mandarin voice is picked when there is one. */
+let voice = null;
+function pickVoice() {
+  if (!window.speechSynthesis) return;
+  const vs = speechSynthesis.getVoices();
+  voice = vs.find(v => /zh[-_]TW/i.test(v.lang)) || vs.find(v => /zh[-_](Hant|HK)/i.test(v.lang)) || vs.find(v => /^(zh|cmn)/i.test(v.lang)) || null;
+}
+if (window.speechSynthesis) {
+  pickVoice();
+  if (speechSynthesis.addEventListener) speechSynthesis.addEventListener("voiceschanged", pickVoice);
+}
+function speak(text) {
+  if (state.muted || !text || !window.speechSynthesis) return;
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = voice ? voice.lang : "zh-TW";
+    if (voice) u.voice = voice;
+    u.rate = 0.9;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+/* ---------- Tiles ---------- */
+function fontFor(w, cellW, cellH, max = 96) {
+  const latin = /^[A-Za-z]+$/.test(w);
+  const len = latin ? Math.max(2, w.length * 0.62) : Math.max(1.6, w.length);
+  return Math.max(18, Math.min(cellH * 0.52, (cellW - 20) / len * 0.95, max));
+}
+/* One English size per screen, small enough that the longest single English word fits its tile. */
+function enFit(texts, cellW, cellH) {
+  let size = Math.min(26, cellH * 0.13);
+  for (const t of texts) {
+    const longest = Math.max(4, ...(t || "").split(/\s+/).map(w => w.length));
+    size = Math.min(size, (cellW - 22) / (longest * 0.6));
+  }
+  return Math.round(Math.max(10, size));
+}
+function makeTile(text, en, cellW, cellH, cls, max, enSize = enFit([en], cellW, cellH)) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "word" + (cls ? " " + cls : "");
+  const zh = document.createElement("span");
+  zh.className = "zh"; zh.textContent = text;
+  zh.style.fontSize = fontFor(text, cellW, cellH - (en ? enSize * 1.3 : 0), max) + "px";
+  b.append(zh);
+  if (en) {
+    const e = document.createElement("span");
+    e.className = "en"; e.lang = "en"; e.textContent = en;
+    b.append(e);
+    b.classList.add("has-en");
+    b.style.setProperty("--en-size", enSize + "px");
+  }
+  b.setAttribute("aria-label", en ? `${text} (${en})` : text);
+  return b;
+}
+function blankTile() {
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "word blank"; b.tabIndex = -1;
+  b.setAttribute("aria-hidden", "true");
+  return b;
+}
+
+/* ---------- Word board ---------- */
 function candidates() {
   return rankedGroups(state.sentence).flat().filter(w => matches(w, state.zy));
 }
-
 function layout() {
   const gap = 10, size = SIZES[state.size];
   const W = board.clientWidth, H = board.clientHeight;
@@ -3490,14 +4050,7 @@ function layout() {
   const rows = Math.max(1, Math.min(6, Math.floor((H + gap) / (size.h + gap))));
   return { cols, rows, cellW: (W - gap * (cols - 1)) / cols, cellH: (H - gap * (rows - 1)) / rows };
 }
-
-function fontFor(w, cellW, cellH) {
-  const latin = /^[A-Za-z]+$/.test(w);
-  const len = latin ? Math.max(2, w.length * 0.62) : Math.max(1.6, w.length);
-  return Math.max(18, Math.min(cellH * 0.52, (cellW - 20) / len * 0.95, 96));
-}
-
-function renderBoard() {
+function renderWords() {
   const L = layout();
   board.style.gridTemplateColumns = `repeat(${L.cols}, minmax(0, 1fr))`;
   board.style.gridTemplateRows = `repeat(${L.rows}, minmax(0, 1fr))`;
@@ -3513,19 +4066,12 @@ function renderBoard() {
   const pages = Math.max(1, Math.ceil(all.length / per));
   if (state.page >= pages) state.page = pages - 1;
   const slice = all.slice(state.page * per, state.page * per + per);
+  const enSize = enFit(slice.map(w => w && gloss(label(w))), L.cellW, L.cellH);
   board.replaceChildren(...Array.from({ length: per }, (_, i) => {
     const w = slice[i];
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = "word" + (w ? "" : " blank");
-    if (w) {
-      b.textContent = label(w);
-      b.style.fontSize = fontFor(label(w), L.cellW, L.cellH) + "px";
-      b.addEventListener("click", () => pick(w, b));
-    } else {
-      b.tabIndex = -1;
-      b.setAttribute("aria-hidden", "true");
-    }
+    if (!w) return blankTile();
+    const b = makeTile(label(w), gloss(label(w)), L.cellW, L.cellH, "", 96, enSize);
+    b.addEventListener("click", () => pick(w, b));
     return b;
   }));
   $("prevBtn").disabled = state.page === 0;
@@ -3534,9 +4080,54 @@ function renderBoard() {
   $("pageLabel").textContent = `${where}第 ${state.page + 1} / ${pages} 頁`;
 }
 
+/* ---------- Topic screens ---------- */
+const here = () => state.path.length ? state.path[state.path.length - 1] : TREE;
+function renderTopics() {
+  const node = here(), gap = 10, per = 9;
+  const W = board.clientWidth, H = board.clientHeight;
+  const cellW = (W - gap * 2) / 3, cellH = (H - gap * 2) / 3;
+  board.style.gridTemplateColumns = "repeat(3, minmax(0, 1fr))";
+  board.style.gridTemplateRows = "repeat(3, minmax(0, 1fr))";
+  const pages = Math.max(1, Math.ceil(node.kids.length / per));
+  if (state.page >= pages) state.page = pages - 1;
+  const slice = node.kids.slice(state.page * per, state.page * per + per);
+  const enSize = enFit(slice.map(k => k.en), cellW, cellH);
+  board.replaceChildren(...Array.from({ length: per }, (_, i) => {
+    const k = slice[i];
+    if (!k) return blankTile();
+    const b = makeTile(k.zh, k.en, cellW, cellH, k.kids.length || k.kind ? "more" : "", 150, enSize);
+    b.addEventListener("click", () => openNode(k, b));
+    return b;
+  }));
+  $("prevBtn").disabled = state.page === 0;
+  $("nextBtn").disabled = state.page >= pages - 1;
+  const trail = state.path.map(n => n.zh).join(" › ");
+  $("pageLabel").textContent = (trail ? trail + " · " : "") + `第 ${state.page + 1} / ${pages} 頁`;
+}
+function openNode(k, btn) {
+  btn.classList.add("hit");
+  keepAwake();
+  speak(k.zh);
+  setTimeout(() => {
+    state.page = 0;
+    if (k.kind === "board") { state.mode = "words"; render(); return; }
+    if (k.kids.length) { state.path.push(k); render(); return; }
+    // A final choice: add it to the sentence and go back to the start screen.
+    state.sentence.push(k.zh); state.joins.push([]);
+    state.path = [];
+    resetClear();
+    render(true);
+  }, 160);
+}
+
+function renderBoard() {
+  if (state.mode === "topics") renderTopics(); else renderWords();
+}
+
 function renderSentence(animateLast) {
   if (!state.sentence.length) {
     sentenceEl.innerHTML = '<span class="empty">請他指出想說的詞</span>';
+    $("gloss").textContent = "Ask him to point to what he wants to say";
   } else {
     sentenceEl.replaceChildren(...state.sentence.map((w, i) => {
       const s = document.createElement("span");
@@ -3545,23 +4136,26 @@ function renderSentence(animateLast) {
       return s;
     }));
     sentenceEl.scrollTop = sentenceEl.scrollHeight;
+    $("gloss").textContent = state.sentence.map(w => gloss(w) || w).join(" · ");
   }
+  $("speakBtn").disabled = !state.sentence.length;
   $("backBtn").disabled = !state.sentence.length;
   if (!state.cleared) $("clearBtn").disabled = !state.sentence.length;
 }
 
 function renderZy() {
+  if (state.mode !== "words") state.zyOpen = false;
   $("zy").hidden = !state.zyOpen;
   $("zyBtn").setAttribute("aria-pressed", String(state.zyOpen));
-  $("zyBtn").textContent = state.zyOpen ? "關閉注音" : "ㄅㄆㄇ";
+  if (state.zyOpen) setLabel($("zyBtn"), "關閉注音", "Close");
+  else setLabel($("zyBtn"), "ㄅㄆㄇ", "Sounds");
   const show = $("zyShow");
   show.textContent = state.zy || "注音";
   show.classList.toggle("empty", !state.zy);
   $("zyBack").disabled = !state.zy;
   // Only light up symbols that still lead to at least one word.
-  const pool = ORDER;
   const nextChars = new Set();
-  for (const w of pool) for (const k of KEYS[w]) {
+  for (const w of ORDER) for (const k of KEYS[w]) {
     if (k.startsWith(state.zy) && k.length > state.zy.length) nextChars.add(k[state.zy.length]);
   }
   document.querySelectorAll(".key").forEach(k => { k.disabled = !nextChars.has(k.dataset.z); });
@@ -3570,17 +4164,30 @@ function renderZy() {
     : "聽他發的音，先點第一個音，再點後面的音縮小範圍。";
 }
 
+function renderBar() {
+  const topics = state.mode === "topics";
+  $("homeBtn").disabled = topics && !state.path.length && state.page === 0;
+  $("upBtn").hidden = !topics;
+  $("upBtn").disabled = !state.path.length;
+  $("zyBtn").hidden = topics;
+  $("sizeBtn").hidden = topics;
+  setLabel($("muteBtn"), state.muted ? "聲音 關" : "聲音 開", state.muted ? "Sound off" : "Sound on");
+  $("muteBtn").setAttribute("aria-pressed", String(!state.muted));
+}
+
 function render(animateLast) {
   renderSentence(animateLast);
   renderZy();
+  renderBar();
   renderBoard();
 }
 
 function pick(w, btn) {
   btn.classList.add("hit");
   keepAwake();
+  const i = state.sentence.length - 1;
+  speak(w.startsWith("+") ? state.sentence[i] + label(w) : w);
   setTimeout(() => {
-    const i = state.sentence.length - 1;
     if (w.startsWith("+")) { state.joins[i].push(state.sentence[i]); state.sentence[i] += label(w); }
     else { state.sentence.push(w); state.joins.push([]); }
     state.page = 0;
@@ -3594,10 +4201,11 @@ function pick(w, btn) {
 function resetClear() {
   state.cleared = null;
   clearTimeout(clearTimer);
-  $("clearBtn").textContent = "清除";
+  setLabel($("clearBtn"), "清除", "Clear");
 }
 
 /* ---------- Controls ---------- */
+$("speakBtn").addEventListener("click", () => { keepAwake(); speak(state.sentence.join("")); });
 $("backBtn").addEventListener("click", () => {
   const j = state.joins[state.joins.length - 1];
   if (j && j.length) state.sentence[state.sentence.length - 1] = j.pop();
@@ -3611,13 +4219,25 @@ $("clearBtn").addEventListener("click", () => {
   if (!state.sentence.length) return;
   state.cleared = [state.sentence, state.joins];
   state.sentence = []; state.joins = []; state.page = 0; state.zy = "";
-  $("clearBtn").textContent = "復原";
+  setLabel($("clearBtn"), "復原", "Restore");
   $("clearBtn").disabled = false;
   clearTimer = setTimeout(() => { resetClear(); renderSentence(); }, 8000);
   render();
 });
-$("prevBtn").addEventListener("click", () => { state.page--; renderBoard(); });
-$("nextBtn").addEventListener("click", () => { state.page++; renderBoard(); });
+$("homeBtn").addEventListener("click", () => {
+  state.mode = "topics"; state.path = []; state.page = 0; state.zy = ""; render();
+});
+$("upBtn").addEventListener("click", () => {
+  state.path.pop(); state.page = 0; render();
+});
+$("muteBtn").addEventListener("click", () => {
+  state.muted = !state.muted;
+  try { localStorage.setItem("talkboard-muted", state.muted ? "1" : "0"); } catch (e) {}
+  if (state.muted && window.speechSynthesis) speechSynthesis.cancel();
+  renderBar();
+});
+$("prevBtn").addEventListener("click", () => { state.page--; renderBar(); renderBoard(); });
+$("nextBtn").addEventListener("click", () => { state.page++; renderBar(); renderBoard(); });
 $("zyBtn").addEventListener("click", () => {
   state.zyOpen = !state.zyOpen; state.zy = ""; state.page = 0; render();
 });
@@ -3627,10 +4247,10 @@ $("zyBack").addEventListener("click", () => {
 $("sizeBtn").addEventListener("click", () => {
   state.size = (state.size + 1) % 3;
   try { localStorage.setItem("talkboard-size", state.size); } catch (e) {}
-  $("sizeBtn").textContent = SIZES[state.size].label;
+  setLabel($("sizeBtn"), SIZES[state.size].label, "Size");
   state.page = 0; renderBoard();
 });
-$("sizeBtn").textContent = SIZES[state.size].label;
+setLabel($("sizeBtn"), SIZES[state.size].label, "Size");
 
 function makeKeys(el, chars, cls) {
   el.replaceChildren(...chars.map(c => {
@@ -3650,6 +4270,19 @@ FINALS.forEach(c => {
   b.addEventListener("click", () => { state.zy += c; state.page = 0; render(); });
   kb.appendChild(b);
 });
+
+/* ---------- Start screen turns its page after 30 seconds with no touch ---------- */
+const IDLE_MS = 30000;
+let lastTouch = Date.now();
+for (const t of ["pointerdown", "keydown"]) document.addEventListener(t, () => { lastTouch = Date.now(); }, true);
+setInterval(() => {
+  if (state.mode !== "topics" || state.path.length || Date.now() - lastTouch < IDLE_MS) return;
+  const pages = Math.ceil(TREE.kids.length / 9);
+  if (pages < 2) return;
+  state.page = (state.page + 1) % pages;
+  lastTouch = Date.now();
+  renderBar(); renderBoard();
+}, 1000);
 
 /* Keep the screen on while it is being used. */
 let lock = null;
