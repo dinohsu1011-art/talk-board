@@ -3949,17 +3949,42 @@ const TOPICS_RAW = `
   清木叔叔|Uncle Ching-Mu
   牧師|Pastor
   想視訊|Video call|solo
-想禱告|Want to pray
-  幫我禱告|Pray for me
-  一起禱告|Pray together
-  感謝主|Thank the Lord
-  阿們|Amen
-  想去教會|I want to go to church
-  想見牧師|I want to see the pastor
-  唱詩歌|Sing hymns
-  讀聖經給我聽|Read me the Bible
-  主保佑|God bless
-  平安|Peace
+聖經|Bible & faith
+  聽詩歌|Listen to hymns|join:想聽
+    奇異恩典|Amazing Grace
+    耶穌愛我|Jesus Loves Me
+    祢真偉大|How Great Thou Art
+    有福的確據|Blessed Assurance
+    恩友歌|What a Friend We Have in Jesus
+    我心靈得安寧|It Is Well with My Soul
+    平安夜|Silent Night
+    台語詩歌|Taiwanese hymns
+    一起唱詩歌|Sing together|solo
+  聽經文|Listen to Bible verses|join:想聽
+    詩篇23篇|Psalm 23
+    約翰福音3章16節|John 3:16
+    主禱文|The Lord's Prayer
+    哥林多前書13章|1 Corinthians 13
+    腓立比書4章13節|Philippians 4:13
+    以賽亞書40章31節|Isaiah 40:31
+    羅馬書8章28節|Romans 8:28
+    馬太福音11章28節|Matthew 11:28
+    詩篇121篇|Psalm 121
+  禱告|Prayer
+    幫我禱告|Pray for me
+    一起禱告|Pray together
+    為家人禱告|Pray for the family
+    感謝主|Thank the Lord
+    阿們|Amen
+    主保佑|God bless
+    平安|Peace
+  教會|Church
+    想去教會|Go to church
+    想做禮拜|Join the service
+    想看線上禮拜|Watch the service online
+    想見牧師|See the pastor
+    想見弟兄姊妹|See church friends
+    今天是主日嗎|Is it Sunday today?
 想看|Want to watch|join:想看
   電視|TV
   新聞|News
@@ -4182,9 +4207,10 @@ function renderTopics() {
 function openNode(k, btn) {
   btn.classList.add("hit");
   keepAwake();
-  // Inside a topic like 我想吃, a pick is said and added as 我想吃 + the pick, unless it or its group is solo.
-  const top = state.path[0];
-  const lead = top && top.join && !k.solo && !state.path.some(n => n.solo) ? top.join : "";
+  // Inside a topic like 想吃, a pick is said and added as 想吃 + the pick, unless it or its group is solo.
+  // The nearest topic or group with a join wins (聖經 > 聽詩歌 joins 想聽).
+  const host = [...state.path].reverse().find(n => n.join);
+  const lead = host && !k.solo && !state.path.some(n => n.solo) ? host.join : "";
   speak(lead + sayOf(k.zh));
   setTimeout(() => {
     state.page = 0;
@@ -4193,7 +4219,7 @@ function openNode(k, btn) {
     // A final choice: add it to the sentence and go back to the start screen.
     const word = lead + k.zh;
     if (lead) {
-      if (!TREE_EN[word] && k.en) TREE_EN[word] = `${top.en}: ${k.en}`;
+      if (!TREE_EN[word] && k.en) TREE_EN[word] = `${host.en}: ${k.en}`;
       if (SAY[k.zh]) SAY[word] = lead + SAY[k.zh];
     }
     state.sentence.push(word); state.joins.push([]);
