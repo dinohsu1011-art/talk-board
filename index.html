@@ -114,7 +114,24 @@ button small { display: block; font-family: var(--ui); font-size: 12px; font-wei
   transition: transform 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
 }
 /* Mouse hover: the word under the pointer lights up bright yellow. Touch screens skip this so a tapped tile doesn't stay lit. */
+.pager { display: flex; gap: 10px; flex: none; align-self: stretch; }
+.pager button {
+  background: transparent; color: var(--say-ink);
+  border: 2px solid var(--say-rule); border-radius: 14px;
+  font-size: 30px; font-weight: 800; line-height: 1.1; min-width: 84px; padding: 0 16px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  transition: background-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+.pager button small { font-size: 14px; }
+#nextBtn { min-width: 150px; }
+.pager button[disabled] { opacity: .3; cursor: default; }
+.pager button:not([disabled]):active { background: var(--say-rule); transform: scale(.97); }
 @media (hover: hover) {
+  .pager button:not([disabled]):hover, .say-actions button:not([disabled]):hover,
+  .speak:not([disabled]):hover, .ctl:not([disabled]):hover {
+    background: #ffd84d; border-color: #ffb800; color: #1b1407;
+    box-shadow: 0 0 0 3px rgba(255, 200, 0, .45), 0 0 22px 4px rgba(255, 210, 40, .65);
+  }
   .word:not(.blank):hover {
     background: #ffd84d; border-color: #ffb800; color: #1b1407;
     box-shadow: 0 0 0 4px rgba(255, 200, 0, .45), 0 0 26px 6px rgba(255, 210, 40, .7);
@@ -183,8 +200,14 @@ button small { display: block; font-family: var(--ui); font-size: 12px; font-wei
   .ctl { padding: 0 4px; font-size: 14px; flex: 1 1 0; min-width: 0; white-space: nowrap; }
   .ctl small { font-size: 10px; }
   #zyBtn { font-size: 19px; }
-  .say { padding-left: 14px; }
-  .say-actions button { min-width: 72px; font-size: 16px; }
+  .say { padding-left: 14px; flex-wrap: wrap; gap: 8px 6px; }
+  .say-text { order: -1; flex: 1 1 100%; }
+  .pager, .say-actions { display: contents; }
+  .speak, .pager button, .say-actions button { flex: 1 1 auto; min-width: 0; min-height: 58px; padding: 0 4px; white-space: nowrap; }
+  .speak, .say-actions button { font-size: 14px; }
+  .pager button { font-size: 20px; }
+  #nextBtn { font-size: 18px; min-width: 0; }
+  .pager button small, .say-actions button small, .speak small { font-size: 10px; }
   .key { font-size: 22px; min-height: 42px; }
   .keys { grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 5px; }
   .zy-hint { font-size: 13px; }
@@ -201,6 +224,10 @@ button small { display: block; font-family: var(--ui); font-size: 12px; font-wei
     <div class="say-text">
       <div id="sentence" aria-live="polite"></div>
       <div id="gloss" lang="en"></div>
+    </div>
+    <div class="pager">
+      <button type="button" id="prevBtn" aria-label="上一頁">◀<small>Previous</small></button>
+      <button type="button" id="nextBtn">更多 ▶<small>More</small></button>
     </div>
     <div class="say-actions">
       <button type="button" id="backBtn">⌫ 退回<small>Undo</small></button>
@@ -228,8 +255,6 @@ button small { display: block; font-family: var(--ui); font-size: 12px; font-wei
     <button type="button" class="ctl" id="sizeBtn" aria-label="字的大小">字 中<small>Size</small></button>
     <div id="pageLabel"></div>
     <button type="button" class="ctl" id="muteBtn">聲音 開<small>Sound on</small></button>
-    <button type="button" class="ctl" id="prevBtn" aria-label="上一頁">◀</button>
-    <button type="button" class="ctl" id="nextBtn">更多 ▶<small>More</small></button>
   </nav>
 </div>
 
