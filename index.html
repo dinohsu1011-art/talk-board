@@ -3557,118 +3557,6 @@ const EN_RAW = `
    |solo on an item (or a group) skips that join, for items that are already a whole sentence.
    |say:大哥 makes the voice say 大哥 instead of the name on the tile. */
 const TOPICS_RAW = `
-好痛|It hurts
-  頭痛|Headache
-  胸口痛|Chest pain
-  肚子痛|Stomachache
-  背痛|Back pain
-  腳痛|Leg pain
-  手痛|Arm pain
-  喉嚨痛|Sore throat
-  傷口痛|Wound hurts
-  屁股痛|Bottom hurts
-  有一點痛|A little pain
-  很痛|Very painful
-  痛得受不了|Unbearable pain
-  一直痛|Constant pain
-  一陣一陣痛|Comes and goes
-  刺痛|Sharp pain
-  要止痛藥|Need a painkiller
-  比較不痛了|Hurts less now
-  不痛了|No more pain
-想上廁所|Need the toilet|join:想
-  上廁所|Go to the toilet
-  尿尿|Pee
-  大便|Poop
-  換尿布|Change diaper
-  用便盆|Use the bedpan
-  用尿壺|Use the urinal
-  尿袋滿了|Urine bag full|solo
-  尿布濕了|Diaper is wet|solo
-  尿不出來|Can't pee|solo
-  便秘|Constipated|solo
-  拉肚子|Diarrhea|solo
-  幫我擦屁股|Wipe me|solo
-  放屁|Gas|solo
-想喝|Want to drink|join:想喝
-  溫水|Warm water
-  冰水|Cold water
-  熱水|Hot water
-  茶|Tea
-  咖啡|Coffee
-  牛奶|Milk
-  豆漿|Soy milk
-  果汁|Juice
-  運動飲料|Sports drink
-  米漿|Rice milk
-  奶茶|Milk tea
-  養樂多|Yakult
-  烏龍茶|Oolong tea
-  安素|Ensure
-  口渴|Thirsty|solo
-  喝一小口|Just a sip|solo
-  用吸管|With a straw|solo
-  喝不下|Can't drink|solo
-不舒服|Feeling unwell
-  好冷|Cold
-  好熱|Hot
-  好癢|Itchy
-  好喘|Short of breath
-  想吐|Nauseous
-  頭暈|Dizzy
-  手腳麻|Numb
-  胸口悶|Chest feels tight
-  抽筋|Cramp
-  口乾|Dry mouth
-  咳嗽|Cough
-  有痰|Phlegm
-  幫我抽痰|Suction my phlegm
-  發燒|Feverish
-  流汗|Sweating
-  沒力氣|Weak
-  怪怪的|Feels strange
-  心跳很快|Heart racing
-  管子不舒服|Tube bothers me
-  點滴怪怪的|IV feels wrong
-  手綁著不舒服|Restraints hurt
-  幫我解開|Untie me
-想動一下|Want to move|join:想
-  坐起來|Sit up
-  躺下|Lie down
-  翻身|Turn over
-  把床搖高|Raise the bed
-  把床搖低|Lower the bed
-  墊枕頭|Adjust my pillow
-  把腳抬高|Raise my legs
-  往上移|Move me up
-  下床|Get out of bed
-  側躺|Lie on my side
-  按摩|Massage
-  抓癢|Scratch
-  扶我起來|Help me up|solo
-  想坐輪椅|Wheelchair|solo
-  想走一走|Walk a little|solo
-  想出去走走|Go outside|solo
-  不要動我|Don't move me|solo
-回答|Quick answers
-  是|Yes
-  不是|No
-  好|OK
-  不要|Don't want
-  等一下|Wait
-  不知道|Don't know
-  謝謝|Thank you
-  對|Right
-  不對|Wrong
-  再說一次|Say it again
-  聽不懂|Don't understand
-  沒關係|It's OK
-  可以|Can do
-  不可以|Can't
-  不用了|No need
-  想一想|Let me think
-  沒事|I'm fine
-  對不起|Sorry
 想吃|Want to eat|join:想吃
   吃飯的事|About eating|solo
     餓了|Hungry
@@ -3816,6 +3704,25 @@ const TOPICS_RAW = `
     冰淇淋|Ice cream
     果凍|Jelly
     巧克力|Chocolate
+想喝|Want to drink|join:想喝
+  溫水|Warm water
+  冰水|Cold water
+  熱水|Hot water
+  茶|Tea
+  咖啡|Coffee
+  牛奶|Milk
+  豆漿|Soy milk
+  果汁|Juice
+  運動飲料|Sports drink
+  米漿|Rice milk
+  奶茶|Milk tea
+  養樂多|Yakult
+  烏龍茶|Oolong tea
+  安素|Ensure
+  口渴|Thirsty|solo
+  喝一小口|Just a sip|solo
+  用吸管|With a straw|solo
+  喝不下|Can't drink|solo
 想見|Want to see|join:想見
   叫護士|Call the nurse|solo
   叫醫生|Call the doctor|solo
@@ -3854,65 +3761,16 @@ const TOPICS_RAW = `
   紙筆|Pen and paper
   外套|Jacket
   充電器|Charger
-想睡|Sleepy
-  睡不著|Can't sleep
-  太吵了|Too noisy
-  幫我關燈|Lights off
-  幫我開燈|Lights on
-  太亮了|Too bright
-  幫我拉窗簾|Close the curtains
-  要安眠藥|Sleeping pill
-  做惡夢|Bad dream
-  要耳塞|Earplugs
-  要眼罩|Eye mask
-  等一下叫醒我|Wake me later
-  不要吵我|Don't disturb me
-想問|Want to ask
-  什麼時候出院|When can I go home?
-  現在幾點|What time is it?
-  今天幾號|What's the date?
-  今天禮拜幾|What day is it?
-  我的病怎麼樣|How is my illness?
-  檢查結果呢|Test results?
-  醫生什麼時候來|When is the doctor coming?
-  還要多久|How much longer?
-  什麼時候拔管|When does the tube come out?
-  什麼時候可以吃東西|When can I eat?
-  這是什麼藥|What is this medicine?
-  為什麼要打針|Why the injection?
-  等一下要做什麼|What happens next?
-  可以回家嗎|Can I go home?
-覺得|Feeling|join:覺得
-  害怕|Scared
-  無聊|Bored
-  寂寞|Lonely
-  開心|Happy
-  擔心|Worried
-  生氣|Angry
-  難過|Sad
-  煩|Annoyed
-  累|Tired
-  想家|Homesick
-  放心|Relieved
-  好多了|Better
-  不好|Not good
-  想哭|Like crying
-  很幸福|Blessed
-想洗一洗|Want to wash up|join:想
-  擦臉|Wipe my face
-  刷牙|Brush my teeth
-  漱口|Rinse my mouth
-  洗澡|Bathe me
-  擦身體|Sponge bath
-  換衣服|Change my clothes
-  刮鬍子|Shave me
-  洗頭|Wash my hair
-  剪指甲|Cut my nails
-  擦嘴|Wipe my mouth
-  梳頭|Comb my hair
-  擦乳液|Put on lotion
-  擦護唇膏|Lip balm
-  換床單|Change the sheets
+想聽|Want to listen|join:想聽
+  音樂|Music
+  收音機|Radio
+  詩歌|Hymns
+  新聞|News
+  台語歌|Taiwanese songs
+  老歌|Old songs
+  聖經|Bible
+  故事|Stories
+  你說話|You talking
 跟家人說|To my family
   想你|Miss you
   想念大家|Miss everyone
@@ -3931,24 +3789,24 @@ const TOPICS_RAW = `
   奶奶好嗎|Is Grandma OK?
   早點回去|Go back early
   辛苦了|Thanks for your work
-想打電話|Want to call|join:想打電話給
-  奶奶|Nainai
-  舒翔|Dage|say:大哥
-  舒博|Er-ge|say:二哥
-  淑敏|Dajie|say:大姊
-  淑婷|Erjie|say:二姊
-  瑞芳|Jennifer|say:大嫂
-  淑媛|Ersao|say:二嫂
-  許喬傑|Dino|say:迪諾
-  喬琪|Jo|say:琪琪
-  雅棻|Samantha
-  嫚珊|Susanna
-  英哲|Simon
-  曾英勳|Frisco
-  大姑丈|
-  清木叔叔|Uncle Ching-Mu
-  牧師|Pastor
-  想視訊|Video call|solo
+想動一下|Want to move|join:想
+  坐起來|Sit up
+  躺下|Lie down
+  翻身|Turn over
+  把床搖高|Raise the bed
+  把床搖低|Lower the bed
+  墊枕頭|Adjust my pillow
+  把腳抬高|Raise my legs
+  往上移|Move me up
+  下床|Get out of bed
+  側躺|Lie on my side
+  按摩|Massage
+  抓癢|Scratch
+  扶我起來|Help me up|solo
+  想坐輪椅|Wheelchair|solo
+  想走一走|Walk a little|solo
+  想出去走走|Go outside|solo
+  不要動我|Don't move me|solo
 聖經|Bible & faith
   聽詩歌|Listen to hymns|join:想聽
     奇異恩典|Amazing Grace
@@ -3985,6 +3843,29 @@ const TOPICS_RAW = `
     想見牧師|See the pastor
     想見弟兄姊妹|See church friends
     今天是主日嗎|Is it Sunday today?
+不舒服|Feeling unwell
+  好冷|Cold
+  好熱|Hot
+  好癢|Itchy
+  好喘|Short of breath
+  想吐|Nauseous
+  頭暈|Dizzy
+  手腳麻|Numb
+  胸口悶|Chest feels tight
+  抽筋|Cramp
+  口乾|Dry mouth
+  咳嗽|Cough
+  有痰|Phlegm
+  幫我抽痰|Suction my phlegm
+  發燒|Feverish
+  流汗|Sweating
+  沒力氣|Weak
+  怪怪的|Feels strange
+  心跳很快|Heart racing
+  管子不舒服|Tube bothers me
+  點滴怪怪的|IV feels wrong
+  手綁著不舒服|Restraints hurt
+  幫我解開|Untie me
 想看|Want to watch|join:想看
   電視|TV
   新聞|News
@@ -4001,26 +3882,97 @@ const TOPICS_RAW = `
   想聊天|Chat|solo
   想下棋|Play chess|solo
   想曬太陽|Sit in the sun|solo
-想聽|Want to listen|join:想聽
-  音樂|Music
-  收音機|Radio
-  詩歌|Hymns
-  新聞|News
-  台語歌|Taiwanese songs
-  老歌|Old songs
-  聖經|Bible
-  故事|Stories
-  你說話|You talking
-想去|Want to go|join:想去
-  想回家|Go home|solo
-  外面|Outside
-  教會|Church
-  公園|Park
-  樓下|Downstairs
-  散步|For a walk
-  曬太陽|Sit in the sun
-  想回老家|Go back to my hometown|solo
-  廁所|The toilet
+想睡|Sleepy
+  睡不著|Can't sleep
+  太吵了|Too noisy
+  幫我關燈|Lights off
+  幫我開燈|Lights on
+  太亮了|Too bright
+  幫我拉窗簾|Close the curtains
+  要安眠藥|Sleeping pill
+  做惡夢|Bad dream
+  要耳塞|Earplugs
+  要眼罩|Eye mask
+  等一下叫醒我|Wake me later
+  不要吵我|Don't disturb me
+想打電話|Want to call|join:想打電話給
+  奶奶|Nainai
+  舒翔|Dage|say:大哥
+  舒博|Er-ge|say:二哥
+  淑敏|Dajie|say:大姊
+  淑婷|Erjie|say:二姊
+  瑞芳|Jennifer|say:大嫂
+  淑媛|Ersao|say:二嫂
+  許喬傑|Dino|say:迪諾
+  喬琪|Jo|say:琪琪
+  雅棻|Samantha
+  嫚珊|Susanna
+  英哲|Simon
+  曾英勳|Frisco
+  大姑丈|
+  清木叔叔|Uncle Ching-Mu
+  牧師|Pastor
+  想視訊|Video call|solo
+想洗一洗|Want to wash up|join:想
+  擦臉|Wipe my face
+  刷牙|Brush my teeth
+  漱口|Rinse my mouth
+  洗澡|Bathe me
+  擦身體|Sponge bath
+  換衣服|Change my clothes
+  刮鬍子|Shave me
+  洗頭|Wash my hair
+  剪指甲|Cut my nails
+  擦嘴|Wipe my mouth
+  梳頭|Comb my hair
+  擦乳液|Put on lotion
+  擦護唇膏|Lip balm
+  換床單|Change the sheets
+想問|Want to ask
+  什麼時候出院|When can I go home?
+  現在幾點|What time is it?
+  今天幾號|What's the date?
+  今天禮拜幾|What day is it?
+  我的病怎麼樣|How is my illness?
+  檢查結果呢|Test results?
+  醫生什麼時候來|When is the doctor coming?
+  還要多久|How much longer?
+  什麼時候拔管|When does the tube come out?
+  什麼時候可以吃東西|When can I eat?
+  這是什麼藥|What is this medicine?
+  為什麼要打針|Why the injection?
+  等一下要做什麼|What happens next?
+  可以回家嗎|Can I go home?
+想上廁所|Need the toilet|join:想
+  上廁所|Go to the toilet
+  尿尿|Pee
+  大便|Poop
+  換尿布|Change diaper
+  用便盆|Use the bedpan
+  用尿壺|Use the urinal
+  尿袋滿了|Urine bag full|solo
+  尿布濕了|Diaper is wet|solo
+  尿不出來|Can't pee|solo
+  便秘|Constipated|solo
+  拉肚子|Diarrhea|solo
+  幫我擦屁股|Wipe me|solo
+  放屁|Gas|solo
+覺得|Feeling|join:覺得
+  害怕|Scared
+  無聊|Bored
+  寂寞|Lonely
+  開心|Happy
+  擔心|Worried
+  生氣|Angry
+  難過|Sad
+  煩|Annoyed
+  累|Tired
+  想家|Homesick
+  放心|Relieved
+  好多了|Better
+  不好|Not good
+  想哭|Like crying
+  很幸福|Blessed
 家裡的事|Things at home
   家裡好嗎|Is home OK?
   誰在家|Who is home?
@@ -4031,6 +3983,119 @@ const TOPICS_RAW = `
   印章|Seal stamp
   健保卡|Health card
   信件|Mail
+回答|Quick answers
+  是|Yes
+  不是|No
+  好|OK
+  不要|Don't want
+  等一下|Wait
+  不知道|Don't know
+  謝謝|Thank you
+  對|Right
+  不對|Wrong
+  再說一次|Say it again
+  聽不懂|Don't understand
+  沒關係|It's OK
+  可以|Can do
+  不可以|Can't
+  不用了|No need
+  想一想|Let me think
+  沒事|I'm fine
+  對不起|Sorry
+想去|Want to go|join:想去
+  想回家|Go home|solo
+  外面|Outside
+  教會|Church
+  公園|Park
+  樓下|Downstairs
+  散步|For a walk
+  曬太陽|Sit in the sun
+  想回老家|Go back to my hometown|solo
+  廁所|The toilet
+想念|Miss someone|join:想念
+  奶奶|Nainai
+  舒翔|Dage|say:大哥
+  舒博|Er-ge|say:二哥
+  淑敏|Dajie|say:大姊
+  淑婷|Erjie|say:二姊
+  瑞芳|Jennifer|say:大嫂
+  淑媛|Ersao|say:二嫂
+  許喬傑|Dino|say:迪諾
+  喬琪|Jo|say:琪琪
+  雅棻|Samantha
+  嫚珊|Susanna
+  英哲|Simon
+  曾英勳|Frisco
+  大姑丈|
+  清木叔叔|Uncle Ching-Mu
+  大家|Everyone
+  家|Home
+  老家|Hometown
+天氣|Weather
+  今天天氣怎麼樣|How's the weather today?
+  外面冷嗎|Is it cold outside?
+  外面熱嗎|Is it hot outside?
+  有下雨嗎|Is it raining?
+  有颱風嗎|Is there a typhoon?
+  出太陽了嗎|Is the sun out?
+  天黑了嗎|Is it dark yet?
+  好冷|It's cold
+  好熱|It's hot
+時間|Time
+  現在幾點|What time is it?
+  今天幾號|What's the date?
+  今天禮拜幾|What day is it?
+  現在是早上嗎|Is it morning?
+  現在是晚上嗎|Is it night?
+  睡多久了|How long did I sleep?
+  住院多久了|How long have I been here?
+  什麼時候|When?
+  今天|Today
+  明天|Tomorrow
+  昨天|Yesterday
+  等一下|Later
+好痛|It hurts
+  頭痛|Headache
+  胸口痛|Chest pain
+  肚子痛|Stomachache
+  背痛|Back pain
+  腳痛|Leg pain
+  手痛|Arm pain
+  喉嚨痛|Sore throat
+  傷口痛|Wound hurts
+  屁股痛|Bottom hurts
+  有一點痛|A little pain
+  很痛|Very painful
+  痛得受不了|Unbearable pain
+  一直痛|Constant pain
+  一陣一陣痛|Comes and goes
+  刺痛|Sharp pain
+  要止痛藥|Need a painkiller
+  比較不痛了|Hurts less now
+  不痛了|No more pain
+數字|Numbers
+  一|1 (one)
+  二|2 (two)
+  三|3 (three)
+  四|4 (four)
+  五|5 (five)
+  六|6 (six)
+  七|7 (seven)
+  八|8 (eight)
+  九|9 (nine)
+  十|10 (ten)
+  零|0 (zero)
+叫護士|Call the nurse
+以前的事|Old memories|join:想說
+  小時候的事|My childhood
+  以前的工作|My old job
+  年輕的時候|When I was young
+  結婚的時候|Our wedding
+  孩子小時候|When the kids were little
+  老家|My hometown
+  以前的朋友|Old friends
+  當兵的時候|My army days
+  想看以前的照片|See old photos|solo
 `;
 
 /* ---------- State ---------- */
