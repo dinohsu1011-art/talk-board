@@ -60,7 +60,7 @@ button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
 .app {
   height: 100%; box-sizing: border-box;
   display: flex; flex-direction: column; gap: 10px;
-  padding-block: 12px;
+  padding-top: 12px; padding-bottom: 12px;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
@@ -70,21 +70,21 @@ button:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
   background: var(--say-bg); color: var(--say-ink);
   border-radius: 18px; padding: 12px 14px 12px 20px;
   display: flex; gap: 12px; align-items: center;
-  min-height: clamp(84px, 14vh, 150px);
+  min-height: max(84px, min(14vh, 150px));
 }
 #sentence {
   min-width: 0;
   font-family: var(--kai); font-weight: 700;
-  font-size: clamp(34px, 6.2vw, 78px); line-height: 1.2;
+  font-size: max(34px, min(6.2vw, 78px)); line-height: 1.2;
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .14em;
   max-height: 32vh; overflow-y: auto;
 }
 #sentence .w { border-bottom: 3px solid var(--say-rule); }
 #sentence .w.new { animation: pop 260ms ease-out; }
-#sentence .empty { font-weight: 400; font-size: clamp(20px, 3vw, 30px); color: var(--say-muted); border: 0; }
+#sentence .empty { font-weight: 400; font-size: max(20px, min(3vw, 30px)); color: var(--say-muted); border: 0; }
 @keyframes pop { from { transform: translateY(6px); opacity: .2; } to { transform: none; opacity: 1; } }
 .say-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-#gloss { font-family: var(--ui); font-size: clamp(14px, 1.9vw, 21px); line-height: 1.3; color: var(--say-muted); }
+#gloss { font-family: var(--ui); font-size: max(14px, min(1.9vw, 21px)); line-height: 1.3; color: var(--say-muted); }
 #gloss:empty { display: none; }
 .speak {
   flex: none; align-self: stretch; min-width: 88px; border: 0; border-radius: 14px;
@@ -193,6 +193,11 @@ button small { display: block; font-family: var(--ui); font-size: 12px; font-wei
 #zyBtn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 #pageLabel { flex: 1; min-width: 0; text-align: center; color: var(--muted); font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; }
 
+@media (max-width: 900px) {
+  .pager button { min-width: 64px; padding: 0 10px; }
+  #nextBtn { min-width: 108px; }
+  .say-actions button { min-width: 72px; padding: 0 8px; }
+}
 @media (max-width: 520px) {
   .speak { min-width: 64px; font-size: 17px; }
   #sizeBtn { display: none; }
@@ -212,6 +217,18 @@ button small { display: block; font-family: var(--ui); font-size: 12px; font-wei
   .keys { grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 5px; }
   .zy-hint { font-size: 13px; }
   #pageLabel { display: none; }
+}
+/* Old Safari (iOS 12) ignores gap in flex rows, so space things with margins instead. */
+.nogap .app > * + * { margin-top: 10px; }
+.nogap .say > * + *, .nogap .pager > * + *, .nogap .bar > * + *, .nogap .zy-top > * + * { margin-left: 10px; }
+.nogap .say-text > * + * { margin-top: 4px; }
+.nogap .say-actions > * + *, .nogap .zy > * + * { margin-top: 8px; }
+.nogap #sentence > * { margin-right: .14em; }
+@media (max-width: 520px) {
+  .nogap .say > *, .nogap .pager > *, .nogap .say-actions > * { margin: 0; }
+  .nogap .say button { margin-top: 8px; }
+  .nogap .say .pager button, .nogap .say .say-actions button { margin-left: 6px; }
+  .nogap .bar > * + * { margin-left: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
@@ -259,6 +276,17 @@ button small { display: block; font-family: var(--ui); font-size: 12px; font-wei
 </div>
 
 <script>
+/* Shims so the board runs on old iPads (Safari 12, iOS 12). */
+if (!Element.prototype.replaceChildren) Element.prototype.replaceChildren = function () { while (this.firstChild) this.removeChild(this.firstChild); this.append.apply(this, arguments); };
+if (!Object.fromEntries) Object.fromEntries = it => { const o = {}; for (const [k, v] of it) o[k] = v; return o; };
+(function () {
+  const d = document.createElement("div");
+  d.style.cssText = "display:flex;flex-direction:column;gap:1px;position:absolute;visibility:hidden";
+  d.appendChild(document.createElement("div")); d.appendChild(document.createElement("div"));
+  document.documentElement.appendChild(d);
+  if (d.scrollHeight !== 1) document.documentElement.classList.add("nogap");
+  d.remove();
+})();
 /* ---------- Word list ----------
    Each entry is 詞:注音 of the FIRST syllable, tones left off.
    A word can have more than one reading, split by commas. */
@@ -3504,7 +3532,7 @@ function follow(sentence) {
   return out;
 }
 const label = w => w.replace(/^\+/, "");
-const rankOf = w => RANK[label(w)] ?? ORDER.length;
+const rankOf = w => { const r = RANK[label(w)]; return r === undefined ? ORDER.length : r; };
 const sortScores = m => [...m.entries()].sort((a, b) => b[1] - a[1] || rankOf(a[0]) - rankOf(b[0])).map(e => e[0]);
 
 /* The board in groups. Group 1: what fits the longest stretch of the sentence.
@@ -4501,7 +4529,7 @@ FINALS.forEach(c => {
 /* ---------- Start screen turns its page after 30 seconds with no touch ---------- */
 const IDLE_MS = 30000;
 let lastTouch = Date.now();
-for (const t of ["pointerdown", "keydown"]) document.addEventListener(t, () => { lastTouch = Date.now(); }, true);
+for (const t of ["pointerdown", "touchstart", "mousedown", "keydown"]) document.addEventListener(t, () => { lastTouch = Date.now(); }, true);
 setInterval(() => {
   if (state.mode !== "topics" || state.path.length || Date.now() - lastTouch < IDLE_MS) return;
   const pages = Math.ceil(TREE.kids.length / 9);
@@ -4518,7 +4546,8 @@ async function keepAwake() {
 }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") keepAwake(); });
 
-new ResizeObserver(() => renderBoard()).observe(board);
+if (window.ResizeObserver) new ResizeObserver(() => renderBoard()).observe(board);
+else { window.addEventListener("resize", () => renderBoard()); window.addEventListener("orientationchange", () => setTimeout(renderBoard, 300)); }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => renderBoard());
 render();
 </script>
